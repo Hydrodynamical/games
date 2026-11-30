@@ -128,6 +128,7 @@ def main(argv=None):
     config = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
     config.update(device=str(device), hidden=model.trunk[0].out_channels,
                   parameter_count=sum(parameter.numel() for parameter in model.parameters()),
+                  value_loss_weight=1.0,
                   dirichlet_alpha=0.3, dirichlet_fraction=0.25, c_puct=1.5, neural_batch_size=16,
                   initialization="checkpoint_weights" if args.resume else "random",
                   initialization_checkpoint_sha256=initialization_hash,
@@ -192,7 +193,8 @@ def main(argv=None):
                     value_mask = [not record[3] or args.cutoff_value_policy == "draw" for record in records]
                     eligible = [record for record, selected in zip(records, value_mask) if selected]
                     started = time.monotonic()
-                    stats = train_step(model, optimizer, batch, device, value_mask=value_mask)
+                    stats = train_step(model, optimizer, batch, device,
+                                       value_loss_weight=config["value_loss_weight"], value_mask=value_mask)
                     step += 1
                     logger.update(dict(stats, game=iteration, step=step, batch_size=len(batch),
                                        buffer_size=len(replay), duration_seconds=time.monotonic() - started,

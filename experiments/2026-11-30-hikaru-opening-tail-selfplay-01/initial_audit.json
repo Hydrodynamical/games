@@ -1,0 +1,187 @@
+{
+  "audit_kind": "initialization_only",
+  "recorded_at": "2026-11-30T16:13:24.516911+00:00",
+  "run": "runs/2026-11-30-hikaru-opening-tail-selfplay-01",
+  "status": "passed",
+  "checks": {
+    "checkpoint_zero_exact_tensor_equality": true,
+    "all_operational_protocol_config_matches": true,
+    "training_started_after_benchmark_freeze": true,
+    "training_started_after_benchmark_completed": true,
+    "archived_sources_match_recorded_hashes": true,
+    "freeze_hashes_match": true,
+    "fresh_optimizer_and_replay_confirmed_in_metadata_and_source": true,
+    "all_selfplay_positions_and_both_sides_supervised": true
+  },
+  "baseline_checkpoint": "runs/2026-11-30-hikaru-opening-tail-01/checkpoints/best.pt",
+  "baseline_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05",
+  "checkpoint_zero": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_0.pt",
+  "checkpoint_zero_sha256": "e7c26515769f202cbecd471c2df02261a0025d1629ded0975f865bdfac205c91",
+  "tensor_comparison": {
+    "tensor_count": 16,
+    "parameter_elements": 10030913,
+    "keys_identical": true,
+    "differing_keys": [],
+    "exact_equality": true
+  },
+  "protocol_config": {
+    "iterations": {
+      "protocol": 100,
+      "actual": 100,
+      "matches": true
+    },
+    "sims": {
+      "protocol": 64,
+      "actual": 64,
+      "matches": true
+    },
+    "max_moves": {
+      "protocol": 400,
+      "actual": 400,
+      "matches": true
+    },
+    "temperature": {
+      "protocol": 1.0,
+      "actual": 1.0,
+      "matches": true
+    },
+    "batch_size": {
+      "protocol": 64,
+      "actual": 64,
+      "matches": true
+    },
+    "min_buffer": {
+      "protocol": 256,
+      "actual": 256,
+      "matches": true
+    },
+    "replay_capacity": {
+      "protocol": 20000,
+      "actual": 20000,
+      "matches": true
+    },
+    "updates": {
+      "protocol": 8,
+      "actual": 8,
+      "matches": true
+    },
+    "learning_rate": {
+      "protocol": 0.0001,
+      "actual": 0.0001,
+      "matches": true
+    },
+    "value_loss_weight": {
+      "protocol": 1.0,
+      "actual": 1.0,
+      "matches": true
+    },
+    "seed": {
+      "protocol": 2,
+      "actual": 2,
+      "matches": true
+    },
+    "device": {
+      "protocol": "cpu",
+      "actual": "cpu",
+      "matches": true
+    },
+    "threads": {
+      "protocol": 4,
+      "actual": 4,
+      "matches": true
+    },
+    "cutoff_value_policy": {
+      "protocol": "draw",
+      "actual": "draw",
+      "matches": true
+    },
+    "dirichlet_alpha": {
+      "protocol": 0.3,
+      "actual": 0.3,
+      "matches": true
+    },
+    "dirichlet_fraction": {
+      "protocol": 0.25,
+      "actual": 0.25,
+      "matches": true
+    },
+    "c_puct": {
+      "protocol": 1.5,
+      "actual": 1.5,
+      "matches": true
+    },
+    "neural_batch_size": {
+      "protocol": 16,
+      "actual": 16,
+      "matches": true
+    },
+    "save_every": {
+      "protocol": 10,
+      "actual": 10,
+      "matches": true
+    },
+    "probe_every": {
+      "protocol": 10,
+      "actual": 10,
+      "matches": true
+    },
+    "probe_sims": {
+      "protocol": 64,
+      "actual": 64,
+      "matches": true
+    },
+    "trace_every": {
+      "protocol": 10,
+      "actual": 10,
+      "matches": true
+    },
+    "report_every": {
+      "protocol": 10,
+      "actual": 10,
+      "matches": true
+    },
+    "optimizer_initialization": {
+      "protocol": "fresh Adam",
+      "actual": "fresh Adam",
+      "matches": true
+    },
+    "replay_initialization": {
+      "protocol": "empty",
+      "actual": "empty",
+      "matches": true
+    }
+  },
+  "resume_metadata": {
+    "resume_is_protocol_baseline": true,
+    "optimizer_initialization": "fresh Adam",
+    "replay_initialization": "empty",
+    "resume_policy": "weights only; optimizer and replay start fresh"
+  },
+  "timestamps": {
+    "benchmark_completed_at": "2026-11-30T15:55:59.920729+00:00",
+    "benchmark_frozen_at": "2026-11-30T15:56:40.751606+00:00",
+    "training_started_at": "2026-11-30T15:56:58.533848+00:00"
+  },
+  "freeze_hash_checks": {
+    "protocol_sha256": true,
+    "benchmark_manifest_sha256": true,
+    "benchmark_games_sha256": true,
+    "baseline_sha256": true
+  },
+  "source_hash_count": 28,
+  "source_hash_mismatches": [],
+  "source_evidence": {
+    "main.py:119": "Loads only model weights from baseline.",
+    "main.py:127": "Constructs new torch.optim.Adam with configured learning rate.",
+    "main.py:140": "Constructs empty replay deque.",
+    "main.py:183": "Adds every returned self-play position to replay.",
+    "main.py:193": "Value eligibility is unconditional when cutoff_value_policy is draw.",
+    "main.py:196-197": "Calls train_step with explicit configured value_loss_weight=1.0; no human supervision windows.",
+    "train.py:25": "Policy training uses every replay example."
+  },
+  "limitations": [
+    "Checkpoint zero contains model weights, not optimizer state; fresh Adam and empty replay are verified from archived executed source and run metadata.",
+    "This is an initialization audit only; no model scoring or final-run audit was performed.",
+    "Benchmark generator auxiliary main.py and selfplay_report.py hash changes are already documented in benchmark_freeze.json; executed generation files were independently verified there."
+  ]
+}

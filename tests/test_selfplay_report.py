@@ -29,7 +29,10 @@ document.getElementById("selfplay-data").textContent=payload;
 vm.runInNewContext(script,{document,Blob,URL,setTimeout,console});
 const flatten=e=>e.textContent+e.children.map(flatten).join(" "),data=JSON.parse(payload);
 assert.match(elements["selection-note"].textContent,/preselected final checkpoint/);
+assert.match(elements["selection-note"].textContent,/Baseline: frozen supervised checkpoint/);
 assert.equal(elements["training-report"].href,data.training_report_href);
+assert.equal(elements["retention-scope"].textContent,data.human_retention_view.description);
+assert.equal(elements["retention-provenance"].textContent,data.human_retention_view.provenance_note);
 if(data.matches.length){
  assert.equal(elements.board.children.length,64);assert.equal(elements["match-select"].children.length,3);
  assert.match(elements["ply-label"].textContent,/Ply 0 \/ 4/);
@@ -42,6 +45,7 @@ if(data.matches.length){
  assert.match(flatten(elements["value-breakdown"]),/Decisive games/);
  assert.match(flatten(elements["value-chart"]),/Always zero/);
  assert.match(flatten(elements["retention-table"]),/6.2500/);
+ assert.match(flatten(elements["retention-table"]),/Value positions/);
 }else{assert.equal(elements.previous.disabled,true);assert.match(flatten(elements["value-table"]),/No measurements yet/);}
 console.log("Self-play report DOM checks passed");
 '''
@@ -175,6 +179,43 @@ class SelfplayReportTests(unittest.TestCase):
             self.assertEqual(original.read_text(), "existing training inspector")
             self.assertEqual(data["training_report_href"], "./../report.html")
             self.assertFalse(list(output.parent.glob("*.tmp")))
+
+    def test_retention_describes_recorded_windows_and_previous_validation_use(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = self.fixture(temporary)
+            path = root / "human_retention.json"
+            retention = json.loads(path.read_text())
+            # Unequal windows catch accidental assumptions about this pilot's settings.
+            retention["config"] = {"split": "validation", "policy_opening_plies": 6,
+                "value_tail_plies": 14, "used_for_selection": False,
+                "previous_use_note": "Validation monitored the supervised initialization; not untouched test evidence."}
+            retention["baseline"]["metrics"]["value_sample_count"] = 140
+            path.write_text(json.dumps(retention))
+            _, data = read_report(generate_report(root))
+            view = data["human_retention_view"]
+            self.assertEqual(view["split"], "validation")
+            self.assertEqual(view["policy_scope"], "first 6 recorded plies")
+            self.assertEqual(view["value_scope"], "last 14 recorded plies")
+            self.assertIn("own eligible positions", view["description"])
+            self.assertIn("not untouched test evidence", view["provenance_note"])
+            self.assertIn("not used to select the self-play checkpoint", view["provenance_note"])
+            self.assertEqual(data["human_retention"]["baseline"]["metrics"]["value_sample_count"], 140)
+
+    def test_legacy_retention_remains_whole_game_and_does_not_invent_provenance(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = self.fixture(temporary)
+            path = root / "human_retention.json"
+            retention = json.loads(path.read_text())
+            retention["config"] = {"split": "test", "policy_population": "Hikaru turns only; full-action probabilities",
+                                   "value_population": "both players; recorded human outcomes"}
+            path.write_text(json.dumps(retention))
+            _, data = read_report(generate_report(root))
+            view = data["human_retention_view"]
+            self.assertEqual(view["split"], "test")
+            self.assertEqual(view["policy_scope"], "whole game")
+            self.assertEqual(view["value_scope"], "whole game")
+            self.assertIn("Hikaru turns only", view["description"])
+            self.assertEqual(view["provenance_note"], "")
 
     @unittest.skipUnless(shutil.which("node"), "Node is optional for DOM regression checks")
     def test_board_navigation_scores_and_curves_render(self):

@@ -2,6 +2,10 @@
 
 A supervised checkpoint can initialize the existing self-play runner. This starts a new training stage: the network weights are reused, while Adam and the replay buffer start fresh. Policy targets become normalized MCTS visit counts for both players. Value targets become observed self-play outcomes from the player-to-move perspective.
 
+The opening/tail supervised model is also a valid initialization. Its `--policy-opening-plies 10 --value-tail-plies 10` settings apply only to the human-game stage: they do not restrict later self-play. MCTS self-play trains both heads on every generated position, including the middle of the game. Use `--resume runs/2026-11-30-hikaru-opening-tail-01/checkpoints/best.pt` and a new run directory to start from that model. A completed supervised run alone does not perform any self-play updates.
+
+When comparing this initialization with its self-play descendant, measure opening-policy and tail-value retention on the same human validation windows, in addition to full-game matches and a separate frozen outcome benchmark. The validation split has already been inspected during supervised training, so these are retention diagnostics. A loss reduction on self-play replay or retention data does not by itself establish stronger play.
+
 The original supervised checkpoint stays unchanged. Record its content hash and fix the training budget, evaluation games, and search settings before inspecting the candidate's results. A decreasing replay loss alone does not establish better value prediction or stronger play.
 
 ## Freeze an independent value benchmark

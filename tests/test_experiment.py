@@ -83,6 +83,7 @@ class TrainingRunTests(unittest.TestCase):
             self.assertEqual(config["optimizer_initialization"], "fresh Adam")
             self.assertEqual(config["replay_initialization"], "empty")
             self.assertEqual(config["hidden"], 4)
+            self.assertEqual(config["value_loss_weight"], 1.0)
             self.assertIn("both players", config["policy_target"])
             self.assertIn("side-to-move", config["value_target"])
             initial = load_model(directory / "checkpoints/policy_value_net_0.pt", "cpu")
