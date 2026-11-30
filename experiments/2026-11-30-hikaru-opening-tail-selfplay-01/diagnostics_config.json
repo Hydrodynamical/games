@@ -1,0 +1,52 @@
+{
+  "started_at": "2026-11-30T16:20:49.389470+00:00",
+  "status": "completed",
+  "selection": "Final checkpoint after 100 games; fixed in advance, without validation/benchmark selection or tuning.",
+  "device": "cpu",
+  "threads": 4,
+  "batch_size": 128,
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 1,
+  "input_sha256": {
+    "experiments/2026-11-30-hikaru-opening-tail-selfplay-01/protocol.json": "d727d28ee3cf0392272692d4aca04b37ac78770b4faf01728ac30a38b7a32e71",
+    "runs/2026-11-30-hikaru-opening-tail-01/checkpoints/best.pt": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05",
+    "runs/2026-11-30-hikaru-opening-tail-01/config.json": "b296f6b0ff98bc58e3d43bc364d8b6aa49ff43d8af9d5ffc9540e5163bc1ecba",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/config.json": "b7a1a20f2a813cf35d8a8a9ec6c6cba6d798e6df7c68d545b79029912069659f",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/summary.json": "7aa01d47958982284c67bf20bde8d683902c420e3e63accc87dd1fb7c7e247bb",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/games.jsonl": "3e606a47104150b1fa8cc5c8ada044c3263e6eba4fb7e4a9c83b8205690a921c",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/updates.jsonl": "8552ea6f2af5ab05234bd9efaac47c08186c971e21a592b760a899a7c97e0b1a",
+    "runs/2026-11-30-hikaru-opening-tail-value-benchmark-01/manifest.json": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591",
+    "runs/2026-11-30-hikaru-opening-tail-value-benchmark-01/games.jsonl": "53456af21a9b99ccf69f1cf4da0114cf0d50a34e69b0dee54e0d4ea68122aec9",
+    "data/hikaru-blitz-5000/prepared/manifest.json": "cd796ee9ce0a541d07565c0bcccd27c2c91ef01aea88d26231ba0dbe7636829e",
+    "data/hikaru-blitz-5000/prepared/games.jsonl": "7c0f0335e775b1d341e3ded246dea408f24c8f61e4a6aa298d821e6d51ea4be7",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_0.pt": "e7c26515769f202cbecd471c2df02261a0025d1629ded0975f865bdfac205c91",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_20.pt": "42781585e8d747f0cbea0c2525d5ee7175e3a8f04c53e5b0b3504bf34bbe14a3",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_40.pt": "6505655b163c8c603712d99de496f96038d094f33f371dd0b888d0ae3d3301dc",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_60.pt": "8e88bca797f3b1ab444dd2281d01bb8bf6881e058052fd2a3beb83eb02933414",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_80.pt": "1e6937794b2a97c17621fd1b4520c7ad667432f427c29a3ea42722cc2287987c",
+    "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_100.pt": "ae1f6520112833ea3c3626c457a8e522024ed45dfb370f9f45a29faa9d158e1b",
+    "data/hikaru-blitz-5000/prepared/validation-00000.npz": "31388dbfe86e39ccec5bc9b695e1e7484f08bebde33ce0294d1008398343bfb3",
+    "data/hikaru-blitz-5000/prepared/validation-00001.npz": "77e5664ddd1d22d457d751e97b3be9f667a5ee619c131f1bb0bf2d0d2004f333",
+    "data/hikaru-blitz-5000/prepared/validation-00002.npz": "d2a2a26e7708c96aa88707e08fbaf7e69ebdc37ec7dbb0ca4a38f87f0989beb6",
+    "data/hikaru-blitz-5000/prepared/validation-00003.npz": "afa798f80e8a474cf12ef2ec1ab2cf5ae9ad01231143feaf0d027a35baa177fa",
+    "data/hikaru-blitz-5000/prepared/validation-00004.npz": "010e237e1436cb95e32007357e21b7b67cb31be5d1037ac6876dc6c5c110ec37",
+    "data/hikaru-blitz-5000/prepared/validation-00005.npz": "ddf1572cbc45ec0cb2fa344f7f24dbfba1c34f7d131b1f582c9add72a4d72089"
+  },
+  "script_sha256": "b8d7ffc21c4710655cdafe02dc5f534d15c0f58dd307c5efe03eda134e7b48cf",
+  "torch_version": "2.9.1",
+  "human_split": "validation",
+  "human_supervision_windows": {
+    "policy_opening_plies": 10,
+    "value_tail_plies": 10
+  },
+  "human_counts": {
+    "games": 490,
+    "positions": 43968,
+    "policy_positions": 2450,
+    "value_positions": 4900,
+    "union_positions": 7348
+  },
+  "include_full_human_validation": true,
+  "population_note": "Frozen self-play benchmark and previously inspected human validation remain separate; neither selects the candidate.",
+  "completed_at": "2026-11-30T16:21:34.478364+00:00"
+}

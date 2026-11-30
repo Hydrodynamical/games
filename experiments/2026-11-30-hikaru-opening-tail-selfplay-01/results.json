@@ -1,0 +1,170 @@
+{
+  "status": "completed",
+  "baseline_checkpoint": "runs/2026-11-30-hikaru-opening-tail-01/checkpoints/best.pt",
+  "candidate_checkpoint": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_100.pt",
+  "candidate_checkpoint_sha256": "ae1f6520112833ea3c3626c457a8e522024ed45dfb370f9f45a29faa9d158e1b",
+  "training": {
+    "games": 100,
+    "positions": 16115,
+    "updates": 792,
+    "termination_counts": {
+      "checkmate": 82,
+      "insufficient_material": 12,
+      "fifty_move_rule": 3,
+      "move_limit": 1,
+      "stalemate": 1,
+      "threefold_repetition": 1
+    },
+    "cutoff_positions": 400,
+    "cutoff_position_fraction": 0.024821594787465096,
+    "wall_seconds": 1392.00326,
+    "self_play_seconds": 758.5958480790432
+  },
+  "matches": {
+    "games": 20,
+    "completed_games": 20,
+    "unresolved_cutoffs": 0,
+    "candidate_wins": 4,
+    "baseline_wins": 8,
+    "actual_draws": 8,
+    "candidate_score_on_completed_games": 0.4,
+    "candidate_score_all_games_bounds": [
+      0.4,
+      0.4
+    ],
+    "bounds_interpretation": "all-game score extremes if every unresolved game became a loss or a win; cutoffs are not assigned draw scores",
+    "termination_counts": {
+      "checkmate": 12,
+      "threefold_repetition": 8
+    }
+  },
+  "value_benchmark": {
+    "all": {
+      "positions": 2636,
+      "games": 20,
+      "baseline": {
+        "mse": 0.6386305710960423,
+        "mae": 0.6603527717969425,
+        "mean_prediction": -0.09711199417576136,
+        "mean_absolute_prediction": 0.36150147416862966
+      },
+      "candidate": {
+        "mse": 0.6063581129041522,
+        "mae": 0.6372973535157604,
+        "mean_prediction": 0.06712893999740976,
+        "mean_absolute_prediction": 0.2453600221181222
+      },
+      "zero": {
+        "mse": 0.5641122913505311,
+        "mae": 0.5641122913505311,
+        "mean_prediction": 0.0,
+        "mean_absolute_prediction": 0.0
+      },
+      "candidate_minus_baseline_mse": -0.03227245819189006,
+      "candidate_minus_baseline_mae": -0.023055418281182072
+    },
+    "by_game_outcome": {
+      "decisive": {
+        "positions": 1487,
+        "games": 15,
+        "baseline": {
+          "mse": 0.9951834803850906,
+          "mae": 0.9002710795302639,
+          "mean_prediction": -0.07183025129146547,
+          "mean_absolute_prediction": 0.3704983690069062
+        },
+        "candidate": {
+          "mse": 1.016080014660303,
+          "mae": 0.9590562987861959,
+          "mean_prediction": 0.07804605519760272,
+          "mean_absolute_prediction": 0.2642702829394074
+        },
+        "zero": {
+          "mse": 1.0,
+          "mae": 1.0,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": 0.02089653427521243,
+        "candidate_minus_baseline_mae": 0.05878521925593205
+      },
+      "draw": {
+        "positions": 1149,
+        "games": 5,
+        "baseline": {
+          "mse": 0.1771909052015123,
+          "mae": 0.34985797318993755,
+          "mean_prediction": -0.12983083809999804,
+          "mean_absolute_prediction": 0.34985797318993755
+        },
+        "candidate": {
+          "mse": 0.07610879357308499,
+          "mae": 0.22088695176020126,
+          "mean_prediction": 0.05300034965564569,
+          "mean_absolute_prediction": 0.22088695176020126
+        },
+        "zero": {
+          "mse": 0.0,
+          "mae": 0.0,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": -0.1010821116284273,
+        "candidate_minus_baseline_mae": -0.1289710214297363
+      }
+    },
+    "bootstrap": {
+      "unit": "whole game, paired between models",
+      "samples": 2000,
+      "seed": 1,
+      "confidence_level": 0.95,
+      "scored_games": 20,
+      "interpretation": "descriptive percentile interval on this fixed benchmark; not a strength confidence interval",
+      "candidate_minus_baseline_mse": [
+        -0.22918288224550748,
+        0.14625174818244033
+      ],
+      "candidate_minus_baseline_mae": [
+        -0.1256581852324662,
+        0.09302051880538312
+      ]
+    }
+  },
+  "opening_tail_validation_retention": {
+    "baseline": {
+      "policy_sample_count": 2450,
+      "value_sample_count": 4900,
+      "policy_nll_full_action": 2.9069168028539543,
+      "policy_top1_full_action": 0.24244897959183673,
+      "policy_top5_full_action": 0.5551020408163265,
+      "value_mse": 0.8514403736348055,
+      "value_mae": 0.8448485432838907,
+      "zero_value_baseline_mse": 0.9224489795918367,
+      "predicted_value_mean": -0.16974300014729402,
+      "target_value_mean": 0.0
+    },
+    "candidate": {
+      "policy_sample_count": 2450,
+      "value_sample_count": 4900,
+      "policy_nll_full_action": 3.6667932183401923,
+      "policy_top1_full_action": 0.12571428571428572,
+      "policy_top5_full_action": 0.44,
+      "value_mse": 0.9734584033732512,
+      "value_mae": 0.9161666068252252,
+      "zero_value_baseline_mse": 0.9224489795918367,
+      "predicted_value_mean": 0.08739425050360816,
+      "target_value_mean": 0.0
+    },
+    "split": "validation",
+    "policy_opening_plies": 10,
+    "value_tail_plies": 10
+  },
+  "selection": "Fixed game-100 candidate; intermediate checkpoint curves are retrospective and do not select a replacement.",
+  "interpretation": "This pilot did not demonstrate a playing improvement: candidate 4 wins, 8 losses, and 8 draws against its supervised baseline. Human opening imitation and tail-value accuracy regressed. Aggregate frozen self-play value MSE improved slightly through draw prediction, remains worse than the zero baseline, and its paired-game uncertainty interval crosses zero. Retain supervised baseline for play; test an opening-retention training objective separately before scaling this setup.",
+  "tests": {
+    "local_passed": 171,
+    "local_skipped": 0
+  },
+  "report": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/selfplay_report.html",
+  "report_verification": "Actual-run DOM passed every replay control across all 20 matches, final score, value baselines, and validation/window/population labels; zero report warnings."
+}

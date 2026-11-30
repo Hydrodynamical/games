@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "audit_kind": "independent_final_comparison_audit",
+  "recorded_at": "2026-11-30T16:24:32.108954+00:00",
+  "status": "passed",
+  "run": "runs/2026-11-30-hikaru-opening-tail-selfplay-01",
+  "training_audit": {
+    "path": "experiments/2026-11-30-hikaru-opening-tail-selfplay-01/training_audit.json",
+    "sha256": "b347d22280945069756167cbc1aac308afe0a180682c044751e7f210e192e979",
+    "status": "passed"
+  },
+  "checks": {
+    "all_match_moves_legal_and_terminal_histories_valid": true,
+    "all_match_final_fens_and_outcomes_exact": true,
+    "paired_openings_and_both_model_colors_exact": true,
+    "every_match_decision_model_assignment_valid": true,
+    "cutoff_scoring_and_completed_denominators_valid": true,
+    "protocol_search_settings_and_input_hashes_match": true,
+    "every_value_position_matches_fixed_benchmark_history": true,
+    "side_to_move_targets_and_both_model_error_formulas_valid": true,
+    "all_aggregate_phase_outcome_and_per_game_metrics_recomputed": true,
+    "game_cluster_bootstrap_recomputed": true,
+    "value_curve_checkpoint_and_benchmark_identities_match": true,
+    "retention_checkpoint_identities_and_declared_validation_windows_match": true
+  },
+  "rules_oracle": {
+    "package": "python-chess",
+    "version": "1.11.2",
+    "draw_convention": "current-position threefold/fifty-move eligibility accepted immediately; checkmate takes precedence"
+  },
+  "counts": {
+    "matches": 20,
+    "color_pairs": 10,
+    "match_legal_moves_verified": 1683,
+    "search_decisions_by_model": {
+      "candidate": 814,
+      "baseline": 813
+    },
+    "match_final_fens_verified": 20,
+    "value_positions_verified": 2636,
+    "value_games_verified": 20,
+    "bootstrap_samples_recomputed": 2000,
+    "checkpoint_curve_points_verified": 6
+  },
+  "matches": {
+    "games": 20,
+    "completed_games": 20,
+    "unresolved_cutoffs": 0,
+    "candidate_wins": 4,
+    "baseline_wins": 8,
+    "actual_draws": 8,
+    "candidate_score_on_completed_games": 0.4,
+    "candidate_score_all_games_bounds": [
+      0.4,
+      0.4
+    ],
+    "termination_counts": {
+      "checkmate": 12,
+      "threefold_repetition": 8
+    }
+  },
+  "values": {
+    "all": {
+      "positions": 2636,
+      "games": 20,
+      "baseline": {
+        "mse": 0.6386305710960423,
+        "mae": 0.6603527717969425,
+        "mean_prediction": -0.09711199417576136,
+        "mean_absolute_prediction": 0.36150147416862966
+      },
+      "candidate": {
+        "mse": 0.6063581129041522,
+        "mae": 0.6372973535157604,
+        "mean_prediction": 0.06712893999740976,
+        "mean_absolute_prediction": 0.2453600221181222
+      },
+      "zero": {
+        "mse": 0.5641122913505311,
+        "mae": 0.5641122913505311,
+        "mean_prediction": 0.0,
+        "mean_absolute_prediction": 0.0
+      },
+      "candidate_minus_baseline_mse": -0.03227245819189006,
+      "candidate_minus_baseline_mae": -0.023055418281182072
+    },
+    "by_game_outcome": {
+      "decisive": {
+        "positions": 1487,
+        "games": 15,
+        "baseline": {
+          "mse": 0.9951834803850906,
+          "mae": 0.9002710795302639,
+          "mean_prediction": -0.07183025129146547,
+          "mean_absolute_prediction": 0.3704983690069062
+        },
+        "candidate": {
+          "mse": 1.016080014660303,
+          "mae": 0.9590562987861959,
+          "mean_prediction": 0.07804605519760272,
+          "mean_absolute_prediction": 0.2642702829394074
+        },
+        "zero": {
+          "mse": 1.0,
+          "mae": 1.0,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": 0.02089653427521243,
+        "candidate_minus_baseline_mae": 0.05878521925593205
+      },
+      "draw": {
+        "positions": 1149,
+        "games": 5,
+        "baseline": {
+          "mse": 0.1771909052015123,
+          "mae": 0.34985797318993755,
+          "mean_prediction": -0.12983083809999804,
+          "mean_absolute_prediction": 0.34985797318993755
+        },
+        "candidate": {
+          "mse": 0.07610879357308499,
+          "mae": 0.22088695176020126,
+          "mean_prediction": 0.05300034965564569,
+          "mean_absolute_prediction": 0.22088695176020126
+        },
+        "zero": {
+          "mse": 0.0,
+          "mae": 0.0,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": -0.1010821116284273,
+        "candidate_minus_baseline_mae": -0.1289710214297363
+      }
+    },
+    "bootstrap_game_level": {
+      "unit": "whole game, paired between models",
+      "samples": 2000,
+      "seed": 1,
+      "confidence_level": 0.95,
+      "scored_games": 20,
+      "interpretation": "descriptive percentile interval on this fixed benchmark; not a strength confidence interval",
+      "candidate_minus_baseline_mse": [
+        -0.22918288224550748,
+        0.14625174818244033
+      ],
+      "candidate_minus_baseline_mae": [
+        -0.1256581852324662,
+        0.09302051880538312
+      ]
+    }
+  },
+  "input_sha256": {
+    "baseline_checkpoint": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05",
+    "candidate_checkpoint": "ae1f6520112833ea3c3626c457a8e522024ed45dfb370f9f45a29faa9d158e1b",
+    "benchmark_manifest": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591",
+    "benchmark_games": "53456af21a9b99ccf69f1cf4da0114cf0d50a34e69b0dee54e0d4ea68122aec9"
+  },
+  "comparison_file_sha256": {
+    "config.json": "22aa289de56a3c57bff29b94a533fd340f8ad277a4efdbd2ec9453f38c36fc2a",
+    "summary.json": "ae0e688c3bcc926bc243249f8d7a904faddccdfc2d63a15996c882c7a521067a",
+    "openings.json": "74a0ffed26f97cc3b75083e845b0f8eb3fd6f63ac256660a1a14dde709dfee64",
+    "matches.jsonl": "2071c3ce40dd39dae7537739208917c97ad013771e1044743fe993e56a048104",
+    "value_positions.jsonl": "c6a4196c4642b12e8668353d63b3da331a23eb87d585fdbec690c661996ec883",
+    "value_games.jsonl": "181b76a0686717193af3904c9fdcca6c9bf40ad7188464a4d0447a89916730d3",
+    "benchmark_manifest.json": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591"
+  },
+  "diagnostic_file_sha256": {
+    "value_curve.json": "4bcb9b1fbb3780fa52d1243dd33d039a29a141842a53d2f663f6d8199d0f8555",
+    "human_retention.json": "378d75b5e81d3a75f04f8b52cee7d5f4db8016c184ca178090aad7247f57ff8c"
+  },
+  "executed_source_hashes_verified": [
+    "evaluate_models.py",
+    "evaluate_human.py",
+    "chess_engine.py",
+    "rl_interface.py",
+    "mcts.py",
+    "self_play.py",
+    "experiment.py",
+    "diagnostics.py",
+    "__init__.py"
+  ],
+  "match_records": [
+    {
+      "game_id": "pair-1-candidate-w",
+      "pair": 1,
+      "candidate_color": "w",
+      "total_plies": 78,
+      "outcome": "0-1",
+      "termination": "checkmate",
+      "candidate_score": 0.0
+    },
+    {
+      "game_id": "pair-1-candidate-b",
+      "pair": 1,
+      "candidate_color": "b",
+      "total_plies": 81,
+      "outcome": "1-0",
+      "termination": "checkmate",
+      "candidate_score": 0.0
+    },
+    {
+      "game_id": "pair-2-candidate-w",
+      "pair": 2,
+      "candidate_color": "w",
+      "total_plies": 40,
+      "outcome": "0-1",
+      "termination": "checkmate",
+      "candidate_score": 0.0
+    },
+    {
+      "game_id": "pair-2-candidate-b",
+      "pair": 2,
+      "candidate_color": "b",
+      "total_plies": 88,
+      "outcome": "1/2-1/2",
+      "termination": "threefold_repetition",
+      "candidate_score": 0.5
+    },
+    {
+      "game_id": "pair-3-candidate-w",
+      "pair": 3,
+      "candidate_color": "w",
+      "total_plies": 97,
+      "outcome": "1/2-1/2",
+      "termination": "threefold_repetition",
+      "candidate_score": 0.5
+    },
+    {
+      "game_id": "pair-3-candidate-b",
+      "pair": 3,
+      "candidate_color": "b",
+      "total_plies": 88,
+      "outcome": "1/2-1/2",
+      "termination": "threefold_repetition",
+      "candidate_score": 0.5
+    },
+    {
+      "game_id": "pair-4-candidate-w",
+      "pair": 4,
+      "candidate_color": "w",
+      "total_plies": 51,
+      "outcome": "1/2-1/2",
+      "termination": "threefold_repetition",
+      "candidate_score": 0.5
+    },
+    {
+      "game_id": "pair-4-candidate-b",
+      "pair": 4,
+      "candidate_color": "b",
+      "total_plies": 88,
+      "outcome": "1/2-1/2",
+      "termination": "threefold_repetition",
+      "candidate_score": 0.5
+    },
+    {
+      "game_id": "pair-5-candidate-w",
+      "pair": 5,
+      "candidate_color": "w",
+      "total_plies": 68,
+      "outcome": "0-1",
+      "termination": "checkmate",
+      "candidate_score": 0.0
+    },
+    {
+      "game_id": "pair-5-candidate-b",
+      "pair": 5,
+      "candidate_color": "b",
+      "total_plies": 49,
+      "outcome": "1-0",
+      "termination": "checkmate",
+      "candidate_score": 0.0
+    },
+    {
+      "game_id": "pair-6-candidate-w",
+      "pair": 6,
+      "candidate_color": "w",
+      "total_plies": 102,
+      "outcome": "0-1",
+      "termination": "checkmate",
+      "candidate_score": 0.0
+    },
+    {
+      "game_id": "pair-6-candidate-b",
+      "pair": 6,
+      "candidate_color": "b",
+      "total_plies": 75,
+      "outcome": "1/2-1/2",
+      "termination": "threefold_repetition",
+      "candidate_score": 0.5
+    },
+    {
+      "game_id": "pair-7-candidate-w",
+      "pair": 7,
+      "candidate_color": "w",
+      "total_plies": 109,
+      "outcome": "1-0",
+      "termination": "checkmate",
+      "candidate_score": 1.0
+    },
+    {
+      "game_id": "pair-7-candidate-b",
+      "pair": 7,
+      "candidate_color": "b",
+      "total_plies": 86,
+      "outcome": "1/2-1/2",
+      "termination": "threefold_repetition",
+      "candidate_score": 0.5
+    },
+    {
+      "game_id": "pair-8-candidate-w",
+      "pair": 8,
+      "candidate_color": "w",
+      "total_plies": 62,
+      "outcome": "0-1",
+      "termination": "checkmate",
+      "candidate_score": 0.0
+    },
+    {
+      "game_id": "pair-8-candidate-b",
+      "pair": 8,
+      "candidate_color": "b",
+      "total_plies": 43,
+      "outcome": "1-0",
+      "termination": "checkmate",
+      "candidate_score": 0.0
+    },
+    {
+      "game_id": "pair-9-candidate-w",
+      "pair": 9,
+      "candidate_color": "w",
+      "total_plies": 167,
+      "outcome": "1-0",
+      "termination": "checkmate",
+      "candidate_score": 1.0
+    },
+    {
+      "game_id": "pair-9-candidate-b",
+      "pair": 9,
+      "candidate_color": "b",
+      "total_plies": 108,
+      "outcome": "1/2-1/2",
+      "termination": "threefold_repetition",
+      "candidate_score": 0.5
+    },
+    {
+      "game_id": "pair-10-candidate-w",
+      "pair": 10,
+      "candidate_color": "w",
+      "total_plies": 151,
+      "outcome": "1-0",
+      "termination": "checkmate",
+      "candidate_score": 1.0
+    },
+    {
+      "game_id": "pair-10-candidate-b",
+      "pair": 10,
+      "candidate_color": "b",
+      "total_plies": 52,
+      "outcome": "0-1",
+      "termination": "checkmate",
+      "candidate_score": 1.0
+    }
+  ],
+  "limitations": [
+    "Neural value inference and MCTS searches were not rerun; stored predictions were checked against exact benchmark positions and all metric calculations were independently recomputed.",
+    "Intermediate checkpoint value curves are identity/population checks, not a fresh inference replication.",
+    "Human retention uses previously inspected validation games; only model identities, manifest hash and declared populations/windows were checked here, not all retained-model forward passes.",
+    "This 20-game match set is a pilot, not an Elo estimate; the final candidate was fixed at game100 before the comparison."
+  ]
+}
