@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "chess"))
 try:
@@ -126,7 +127,15 @@ class HumanDataTests(unittest.TestCase):
             self.assertEqual(first["states"].dtype, torch.float32)
             self.assertEqual(first["actions"].dtype, torch.int64)
             self.assertEqual(first["policy_mask"].dtype, torch.bool)
+            self.assertEqual(first["value_mask"].dtype, torch.bool)
+            self.assertTrue(all(batch["value_mask"].all() for batch in batches))
             self.assertEqual(first["plies"].tolist(), [0, 1, 2])
+            explicit_default = list(human_data.iter_batches(output, "train", 3,
+                                                           policy_opening_plies=None, value_tail_plies=None))
+            for actual, expected in zip(batches, explicit_default):
+                self.assertEqual(actual.keys(), expected.keys())
+                for key in actual:
+                    self.assertTrue(torch.equal(actual[key], expected[key]))
             def order(seed):
                 return [(int(g), int(p)) for batch in human_data.iter_batches(output, "train", 3, seed, True)
                         for g, p in zip(batch["game_indices"], batch["plies"])]
@@ -138,6 +147,118 @@ class HumanDataTests(unittest.TestCase):
             self.assertTrue(np.array_equal(before[1], after[1]))
             with self.assertRaises(FileExistsError):
                 human_data.prepare_dataset(Path(directory) / "source.jsonl", output)
+
+    def long_record(self, index, target_color="w"):
+        return self.record(index, target_color, moves=(
+            "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 "
+            "6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Nb8 10. d4 Nbd7 "
+            "11. c4 c6 12. Nc3 Qc7 13. Be3 Bb7 14. Rc1 Rfe8 15. cxb5 axb5 16. Nxb5"))
+
+    def test_windows_use_full_odd_game_lengths_across_shards(self):
+        for target in ("w", "b"):
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as directory:
+                records = [self.long_record(i, target) for i in range(3)]
+                output, manifest = self.prepare(directory, records, shard_size=7)
+                game = next(human_data.iter_game_records(output, "train"))
+                self.assertEqual(len(game["moves"]), 31)
+                expected_policy = list(range(0 if target == "w" else 1, 10, 2))
+                expected_tail = list(range(21, 31))
+                expected_plies = expected_policy + expected_tail
+                batches = list(human_data.iter_batches(output, "train", 4,
+                                                       policy_opening_plies=10, value_tail_plies=10))
+                self.assertEqual([int(p) for batch in batches for p in batch["plies"]], expected_plies)
+                self.assertTrue(all(0 < len(batch["actions"]) <= 4 for batch in batches))
+                self.assertEqual(sum(int(batch["policy_mask"].sum()) for batch in batches), 5)
+                self.assertEqual(sum(int(batch["value_mask"].sum()) for batch in batches), 10)
+                reference_arrays = human_data.encode_record(game)
+                for batch in batches:
+                    self.assertTrue((batch["policy_mask"] | batch["value_mask"]).all())
+                    self.assertFalse((batch["policy_mask"] & batch["value_mask"]).any())
+                    for row, ply in enumerate(batch["plies"].tolist()):
+                        self.assertEqual(bool(batch["policy_mask"][row]), ply in expected_policy)
+                        self.assertEqual(bool(batch["value_mask"][row]), ply in expected_tail)
+                        self.assertEqual(int(batch["game_indices"][row]), game["game_index"])
+                        self.assertEqual(int(batch["actions"][row]), int(reference_arrays["actions"][ply]))
+                        self.assertEqual(float(batch["values"][row]), float(reference_arrays["values"][ply]))
+                        encoded = torch.from_numpy(reference_arrays["states"][ply].astype(np.float32))
+                        encoded[18] /= 100; encoded[19] /= 3
+                        self.assertTrue(torch.equal(batch["states"][row], encoded))
+                # Count-only inspection reads game metadata, not NPZ state tensors.
+                with patch.object(human_data.np, "load", side_effect=AssertionError("counts must not decode shards")):
+                    counts = human_data.supervision_counts(output, 10, 10)
+                self.assertEqual(counts["policy_opening_plies"], 10)
+                self.assertEqual(counts["value_tail_plies"], 10)
+                self.assertEqual(counts["splits"]["train"], {"games": 1, "positions": 31,
+                                 "policy_positions": 5, "value_positions": 10, "union_positions": 15})
+                self.assertEqual(manifest["splits"]["train"]["positions"], 31)
+
+    def test_short_game_overlap_and_black_initial_turn(self):
+        board = reference.Board(); board.push_uci("e2e4")
+        fen = board.fen(en_passant="fen")
+        records = [self.record(i, "b", moves="1... e5 2. Nf3 Nc6 3. Bb5 a6") for i in range(3)]
+        for record in records:
+            record["pgn"] = record["pgn"].replace('[Result "1-0"]', '[Result "1-0"]\n[SetUp "1"]\n[FEN "' + fen + '"]')
+        with tempfile.TemporaryDirectory() as directory:
+            output, _ = self.prepare(directory, records, shard_size=2)
+            for opening, tail, expected, policy, value in (
+                    (10, 10, [0, 1, 2, 3, 4], [0, 2, 4], [0, 1, 2, 3, 4]),
+                    (3, 3, [0, 2, 3, 4], [0, 2], [2, 3, 4]),
+                    (1, 1, [0, 4], [0], [4])):
+                with self.subTest(opening=opening, tail=tail):
+                    batches = list(human_data.iter_batches(output, "train", 8,
+                        policy_opening_plies=opening, value_tail_plies=tail))
+                    self.assertEqual([int(p) for b in batches for p in b["plies"]], expected)
+                    self.assertEqual([int(p) for b in batches for p in b["plies"][b["policy_mask"]]], policy)
+                    self.assertEqual([int(p) for b in batches for p in b["plies"][b["value_mask"]]], value)
+                    counts = human_data.supervision_counts(output, opening, tail)["splits"]["train"]
+                    self.assertEqual(counts["policy_positions"], len(policy))
+                    self.assertEqual(counts["value_positions"], len(value))
+                    self.assertEqual(counts["union_positions"], len(expected))
+                    for batch in batches:
+                        for p, z in zip(batch["plies"].tolist(), batch["values"].tolist()):
+                            self.assertEqual(z, -1 if p % 2 == 0 else 1)
+
+    def test_single_window_preserves_unspecified_objective_and_shuffle(self):
+        records = [self.long_record(i, "b" if i % 2 else "w") for i in range(10)]
+        with tempfile.TemporaryDirectory() as directory:
+            output, manifest = self.prepare(directory, records, shard_size=9)
+            for opening, tail in ((None, None), (10, None), (None, 10), (10, 10)):
+                counts = human_data.supervision_counts(output, opening, tail)
+                for split in human_data.SPLITS:
+                    kwargs = dict(policy_opening_plies=opening, value_tail_plies=tail)
+                    actual = list(human_data.iter_batches(output, split, 5, **kwargs))
+                    totals = counts["splits"][split]
+                    self.assertEqual(sum(len(b["actions"]) for b in actual), totals["union_positions"])
+                    self.assertEqual(sum(int(b["policy_mask"].sum()) for b in actual), totals["policy_positions"])
+                    self.assertEqual(sum(int(b["value_mask"].sum()) for b in actual), totals["value_positions"])
+                    if tail is None:
+                        self.assertEqual(totals["union_positions"], manifest["splits"][split]["positions"])
+                    if opening is None:
+                        self.assertEqual(totals["policy_positions"], manifest["splits"][split]["policy_positions"])
+                def signatures(seed):
+                    return [(int(g), int(p), bool(pm), bool(vm))
+                            for batch in human_data.iter_batches(output, "train", 5, seed, True, **kwargs)
+                            for g, p, pm, vm in zip(batch["game_indices"], batch["plies"], batch["policy_mask"], batch["value_mask"])]
+                self.assertEqual(signatures(13), signatures(13))
+                self.assertNotEqual(signatures(13), signatures(14))
+                self.assertEqual(sorted(signatures(13)), sorted(signatures(14)))
+
+    def test_windows_reject_invalid_sizes_and_modified_game_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output, _ = self.prepare(directory)
+            for name in ("policy_opening_plies", "value_tail_plies"):
+                for bad in (0, -1, True, False, 1.5, "10"):
+                    with self.subTest(name=name, value=bad):
+                        with self.assertRaisesRegex(ValueError, "positive integer"):
+                            list(human_data.iter_batches(output, "train", 8, **{name: bad}))
+                        with self.assertRaisesRegex(ValueError, "positive integer"):
+                            human_data.supervision_counts(output, **{name: bad})
+            with (output / "games.jsonl").open("a") as stream:
+                stream.write("\n")
+            with self.assertRaisesRegex(ValueError, "SHA256"):
+                list(human_data.iter_batches(output, "train", 8, policy_opening_plies=10, value_tail_plies=10))
+            with self.assertRaisesRegex(ValueError, "SHA256"):
+                human_data.supervision_counts(output, 10, 10)
 
     def test_failed_preparation_cannot_be_loaded(self):
         with tempfile.TemporaryDirectory() as directory:

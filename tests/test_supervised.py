@@ -92,6 +92,93 @@ class SupervisedStepTests(unittest.TestCase):
         self.assertNotEqual(original_metrics["value_loss"], changed_metrics["value_loss"])
         self.assertFalse(torch.equal(model.value_head.weight, changed.value_head.weight))
 
+    def test_independent_masks_match_manual_losses_and_ignore_ineligible_labels(self):
+        model, batch = self.model(), self.batch()
+        batch['value_mask'] = torch.tensor([False, True, True, False])
+        expected, changed = deepcopy(model), deepcopy(model)
+        logits, values = expected(batch['states'])
+        policy = F.cross_entropy(logits[[0, 2]], batch['actions'][[0, 2]])
+        value = F.mse_loss(values.flatten()[[1, 2]], batch['values'][[1, 2]])
+        expected_optimizer = torch.optim.SGD(expected.parameters(), lr=.03)
+        expected_optimizer.zero_grad(set_to_none=True)
+        (policy + .7 * value).backward()
+        expected_optimizer.step()
+        changed_batch = {key: value.clone() for key, value in batch.items()}
+        changed_batch['actions'][[1, 3]] = torch.tensor([-999, 999])
+        changed_batch['values'][[0, 3]] = torch.tensor([float('nan'), 999.])
+        metrics = supervised.supervised_step(model, torch.optim.SGD(model.parameters(), lr=.03), batch, value_weight=.7)
+        changed_metrics = supervised.supervised_step(changed, torch.optim.SGD(changed.parameters(), lr=.03), changed_batch, value_weight=.7)
+        self.assertEqual(metrics, changed_metrics)
+        self.assertEqual(metrics['policy_sample_count'], 2)
+        self.assertEqual(metrics['value_sample_count'], 2)
+        self.assertAlmostEqual(metrics['policy_loss'], policy.item(), places=6)
+        self.assertAlmostEqual(metrics['value_loss'], value.item(), places=6)
+        self.assertEqual(metrics['zero_value_baseline_mse'], .5)
+        for actual, manual, ignored in zip(model.parameters(), expected.parameters(), changed.parameters()):
+            self.assertTrue(torch.equal(actual, manual))
+            self.assertTrue(torch.equal(actual, ignored))
+
+    def test_policy_only_or_zero_weight_has_no_value_head_adam_drift(self):
+        for zero_weight in (False, True):
+            with self.subTest(zero_weight=zero_weight):
+                model, batch = self.model(), self.batch()
+                optimizer = torch.optim.Adam(model.parameters(), lr=.01, weight_decay=.1)
+                supervised.supervised_step(model, optimizer, batch)
+                before = {name: parameter.detach().clone() for name, parameter in model.value_head.named_parameters()}
+                optimizer_before = {name: deepcopy(optimizer.state[parameter])
+                                    for name, parameter in model.value_head.named_parameters()}
+                policy_before = model.policy_head.weight.detach().clone()
+                if not zero_weight:
+                    batch['value_mask'] = torch.zeros(4, dtype=torch.bool)
+                metrics = supervised.supervised_step(model, optimizer, batch, value_weight=0 if zero_weight else 1)
+                self.assertEqual(metrics['value_sample_count'], 4 if zero_weight else 0)
+                if not zero_weight:
+                    for key in ('value_loss', 'predicted_value_mean', 'target_value_mean', 'zero_value_baseline_mse'):
+                        self.assertIsNone(metrics[key])
+                self.assertFalse(torch.equal(policy_before, model.policy_head.weight))
+                for name, parameter in model.value_head.named_parameters():
+                    self.assertIsNone(parameter.grad)
+                    self.assertTrue(torch.equal(before[name], parameter))
+                    for key, value in optimizer_before[name].items():
+                        actual = optimizer.state[parameter][key]
+                        self.assertTrue(torch.equal(value, actual) if torch.is_tensor(value) else value == actual)
+
+    def test_no_active_objective_and_invalid_masks_do_not_update_weights(self):
+        cases = [({'policy_mask': torch.zeros(4, dtype=torch.bool), 'value_mask': torch.zeros(4, dtype=torch.bool)}, 1),
+                 ({'policy_mask': torch.zeros(4, dtype=torch.bool)}, 0),
+                 ({'value_mask': torch.ones(3, dtype=torch.bool)}, 1),
+                 ({'value_mask': torch.tensor([0., 1., 2., 0.])}, 1),
+                 ({'policy_mask': torch.tensor([1., 0., float('nan'), 0.])}, 1)]
+        for overrides, weight in cases:
+            model, batch = self.model(), self.batch()
+            batch.update(overrides)
+            before = {name: parameter.detach().clone() for name, parameter in model.named_parameters()}
+            optimizer = torch.optim.Adam(model.parameters(), lr=.01)
+            with self.assertRaises(ValueError):
+                supervised.supervised_step(model, optimizer, batch, value_weight=weight)
+            self.assertEqual(len(optimizer.state), 0)
+            self.assertTrue(all(torch.equal(before[name], parameter) for name, parameter in model.named_parameters()))
+
+    def test_validation_independent_masks_use_selected_denominators_and_nulls(self):
+        model, batch = self.model(), self.batch()
+        batch['policy_mask'] = torch.tensor([True, True, True, False])
+        batch['value_mask'] = torch.tensor([False, True, True, False])
+        batches = [{key: value[:1] for key, value in batch.items()},
+                   {key: value[1:] for key, value in batch.items()}]
+        metrics = supervised.evaluate_batches(model, batches)
+        with torch.no_grad():
+            logits, values = model(batch['states'])
+            self.assertAlmostEqual(metrics['policy_nll_full_action'], F.cross_entropy(logits[:3], batch['actions'][:3]).item(), places=6)
+            self.assertAlmostEqual(metrics['value_mse'], F.mse_loss(values.flatten()[[1, 2]], batch['values'][[1, 2]]).item(), places=6)
+            self.assertAlmostEqual(metrics['value_mae'], (values.flatten()[[1, 2]] - batch['values'][[1, 2]]).abs().mean().item(), places=6)
+        self.assertEqual(metrics['policy_sample_count'], 3)
+        self.assertEqual(metrics['value_sample_count'], 2)
+        self.assertEqual(metrics['zero_value_baseline_mse'], .5)
+        excluded = supervised.evaluate_batches(model, [batches[0]])
+        self.assertEqual(excluded['value_sample_count'], 0)
+        self.assertIsNone(excluded['value_mse'])
+        self.assertIsNone(excluded['predicted_value_mean'])
+
     def test_opponent_only_batch_has_no_policy_head_adam_drift(self):
         model, batch = self.model(), self.batch()
         optimizer = torch.optim.Adam(model.parameters(), lr=.01, weight_decay=.1)
@@ -245,6 +332,65 @@ class SupervisedRunTests(unittest.TestCase):
                 self.run_training(dataset, root / "mismatch", epochs=1,
                                   resume=root / "first/checkpoints/epoch_1.pt")
 
+    def test_windowed_run_resume_and_frozen_evaluation_keep_same_objectives(self):
+        with tempfile.TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()), \
+                patch.object(supervised, "PolicyValueNet", self.tiny_network):
+            root = Path(temporary)
+            dataset = self.prepare(root)
+            windows = {'policy_opening_plies': 2, 'value_tail_plies': 1}
+            full = self.run_training(dataset, root / 'full', epochs=2, evaluate_train=True, **windows)
+            first = self.run_training(dataset, root / 'first', epochs=1, evaluate_train=True, **windows)
+            resumed = self.run_training(dataset, root / 'resumed', epochs=1, evaluate_train=True,
+                                        resume=root / 'first/checkpoints/epoch_1.pt', **windows)
+            self.assertEqual(first['epochs'][0]['policy_samples'], 8)
+            self.assertEqual(first['epochs'][0]['value_samples'], 8)
+            self.assertEqual(first['last_validation']['policy_sample_count'], 1)
+            self.assertEqual(first['last_validation']['value_sample_count'], 1)
+            self.assertEqual(full['last_validation'], resumed['last_validation'])
+            self.assertEqual(full['last_training_evaluation'], resumed['last_training_evaluation'])
+            self.assertEqual(full['optimizer_steps'], resumed['optimizer_steps'])
+            self.assert_checkpoint_equal(full['final_checkpoint'], resumed['final_checkpoint'])
+            config = json.loads((root / 'first/config.json').read_text())
+            for key, value in windows.items():
+                self.assertEqual(config[key], value)
+            self.assertEqual(config['supervision_counts']['splits']['train']['policy_positions'], 8)
+            self.assertEqual(config['supervision_counts']['splits']['train']['value_positions'], 8)
+            checkpoint = torch.load(root / 'first/checkpoints/epoch_1.pt', weights_only=True)
+            self.assertEqual(checkpoint['training_state']['policy_opening_plies'], 2)
+            self.assertEqual(checkpoint['training_state']['value_tail_plies'], 1)
+            history = json.loads((root / 'first/validation.json').read_text())
+            for entry, name in zip(history, ('initial.pt', 'epoch_1.pt')):
+                model = self.tiny_network()
+                model.load_state_dict(torch.load(root / 'first/checkpoints' / name, weights_only=True)['state_dict'])
+                expected = supervised.evaluate_batches(model, human_data.iter_batches(dataset, 'train', 5, **windows))
+                self.assertEqual(entry['training_evaluation'], expected)
+            updates = [json.loads(line) for line in (root / 'first/updates.jsonl').read_text().splitlines()]
+            epoch = first['epochs'][0]
+            for head in ('policy', 'value'):
+                numerator = sum((row[head + '_loss'] or 0) * row[head + '_sample_count'] for row in updates)
+                self.assertEqual(epoch[head + '_loss'], numerator / epoch[head + '_samples'])
+
+    def test_resume_rejects_changed_windows_but_legacy_missing_none_is_accepted(self):
+        with tempfile.TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()), \
+                patch.object(supervised, "PolicyValueNet", self.tiny_network):
+            root = Path(temporary)
+            dataset = self.prepare(root)
+            self.run_training(dataset, root / 'first', epochs=1, policy_opening_plies=2, value_tail_plies=1)
+            for index, windows in enumerate(({}, {'policy_opening_plies': 3, 'value_tail_plies': 1},
+                                             {'policy_opening_plies': 2, 'value_tail_plies': 2})):
+                with self.assertRaisesRegex(ValueError, 'configuration or dataset'):
+                    self.run_training(dataset, root / f'mismatch-{index}', epochs=1,
+                                      resume=root / 'first/checkpoints/epoch_1.pt', **windows)
+            self.run_training(dataset, root / 'legacy', epochs=1)
+            checkpoint = torch.load(root / 'legacy/checkpoints/epoch_1.pt', weights_only=True)
+            checkpoint['training_state'].pop('policy_opening_plies')
+            checkpoint['training_state'].pop('value_tail_plies')
+            torch.save(checkpoint, root / 'legacy.pt')
+            modern = self.run_training(dataset, root / 'modern', epochs=1,
+                                       resume=root / 'legacy/checkpoints/epoch_1.pt')
+            old = self.run_training(dataset, root / 'old', epochs=1, resume=root / 'legacy.pt')
+            self.assert_checkpoint_equal(modern['final_checkpoint'], old['final_checkpoint'])
+
     def test_worse_epoch_does_not_displace_initial_best_checkpoint(self):
         with tempfile.TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()), \
                 patch.object(supervised, "PolicyValueNet", self.tiny_network):
@@ -375,7 +521,9 @@ class SupervisedRunTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             for kwargs in ({"patience": -1}, {"patience": .5}, {"patience": True},
-                           {"min_delta": -1.}, {"min_delta": float("nan")}, {"min_delta": float("inf")}):
+                           {"min_delta": -1.}, {"min_delta": float("nan")}, {"min_delta": float("inf")},
+                           {'policy_opening_plies': 0}, {'policy_opening_plies': True},
+                           {'value_tail_plies': -1}, {'value_tail_plies': 1.5}):
                 with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                     self.run_training(root / "unused", root / "run", **kwargs)
                 self.assertFalse((root / "run").exists())

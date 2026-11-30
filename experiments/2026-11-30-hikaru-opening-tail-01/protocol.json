@@ -1,0 +1,25 @@
+{
+  "objective": "Verify opening-only Hikaru policy supervision and late-game observed-outcome value supervision on the existing chronological data split.",
+  "policy_opening_plies": 10,
+  "value_tail_plies": 10,
+  "semantics": "One ply is one player move. Policy uses target-player turns in the first 10 pre-move positions; value uses both sides in the last 10 pre-move positions. Short-game overlap contributes to both objectives once per row.",
+  "dataset": "data/hikaru-blitz-5000/prepared",
+  "dataset_manifest_sha256": "cd796ee9ce0a541d07565c0bcccd27c2c91ef01aea88d26231ba0dbe7636829e",
+  "initialization": "fresh random weights; original models unchanged",
+  "training": {
+    "epochs": 1,
+    "batch_size": 128,
+    "hidden": 128,
+    "learning_rate": 0.001,
+    "value_weight": 1.0,
+    "seed": 1,
+    "threads": 4,
+    "device": "cpu",
+    "evaluate_train": true
+  },
+  "selection": "minimum validation opening-policy NLL including initial checkpoint; value reported separately",
+  "evaluation": "frozen initial/final train and validation on same supervision windows, with always-zero value baseline; test split unused for metrics or selection",
+  "limits": "One-epoch pipeline pilot, not a controlled strength comparison; no MCTS match or self-play run in this experiment.",
+  "run_dir": "runs/2026-11-30-hikaru-opening-tail-01",
+  "runtime_note": "Cloud-only PyTorch, sympy, and mpmath files in the Dropbox virtual environment stalled optimizer startup. Exact installed versions torch 2.9.1, sympy 1.14.0, and mpmath 1.3.0 were restored from cached wheels into /private/tmp/chess-training-runtime-20261130 and supplied via PYTHONPATH."
+}

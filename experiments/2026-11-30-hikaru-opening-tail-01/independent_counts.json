@@ -1,0 +1,516 @@
+{
+  "dataset": "/Users/jkmiller/Library/CloudStorage/Dropbox/Chess AI/data/hikaru-blitz-5000/prepared",
+  "manifest_sha256": "cd796ee9ce0a541d07565c0bcccd27c2c91ef01aea88d26231ba0dbe7636829e",
+  "games_sha256": "7c0f0335e775b1d341e3ded246dea408f24c8f61e4a6aa298d821e6d51ea4be7",
+  "games_hash_verified": true,
+  "raw_source_sha256": "f8a7d001069b8fb797ed6a420ffeef55d48d2ab18fcd1c48f4406ed2469844f2",
+  "raw_source_hash_verified": true,
+  "selection": {
+    "policy": "target Hikaru turns among pre-move plies 0..min(10,N)-1",
+    "value": "both sides among pre-move plies max(0,N-10)..N-1 using full recorded game length N",
+    "side": "initial_fen active side, alternated by zero-based ply parity"
+  },
+  "splits": {
+    "train": {
+      "games": 4006,
+      "full_positions": 352305,
+      "policy": 20023,
+      "value": 40042,
+      "union": 60028,
+      "overlap": 37,
+      "policy_only": 19986,
+      "value_only": 40005,
+      "neither": 292277,
+      "short_lt10": 4,
+      "short_le10": 5,
+      "window_overlap_games": 13,
+      "odd_length_games": 2007,
+      "initial_black_games": 0,
+      "policy_black": 9970,
+      "value_white": 20023,
+      "value_opponent": 20019,
+      "value_negative": 18664,
+      "value_black": 20019,
+      "value_target_player": 20023,
+      "value_positive": 18668,
+      "policy_white": 10053,
+      "value_zero": 2710,
+      "min_plies": 3,
+      "max_plies": 321,
+      "short_length_counts": {
+        "3": 2,
+        "7": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "13": 1,
+        "14": 2,
+        "15": 1,
+        "16": 1,
+        "18": 2,
+        "19": 3
+      }
+    },
+    "validation": {
+      "games": 490,
+      "full_positions": 43968,
+      "policy": 2450,
+      "value": 4900,
+      "union": 7348,
+      "overlap": 2,
+      "policy_only": 2448,
+      "value_only": 4898,
+      "neither": 36620,
+      "short_lt10": 0,
+      "short_le10": 0,
+      "window_overlap_games": 2,
+      "odd_length_games": 250,
+      "initial_black_games": 0,
+      "policy_black": 1200,
+      "value_white": 2450,
+      "value_opponent": 2450,
+      "value_negative": 2260,
+      "value_black": 2450,
+      "value_target_player": 2450,
+      "value_positive": 2260,
+      "policy_white": 1250,
+      "value_zero": 380,
+      "min_plies": 18,
+      "max_plies": 256,
+      "short_length_counts": {
+        "18": 2
+      }
+    },
+    "test": {
+      "games": 504,
+      "full_positions": 44899,
+      "policy": 2515,
+      "value": 5031,
+      "union": 7545,
+      "overlap": 1,
+      "policy_only": 2514,
+      "value_only": 5030,
+      "neither": 37354,
+      "short_lt10": 1,
+      "short_le10": 1,
+      "window_overlap_games": 1,
+      "odd_length_games": 269,
+      "initial_black_games": 0,
+      "policy_white": 1250,
+      "value_white": 2516,
+      "value_target_player": 2515,
+      "value_positive": 2341,
+      "value_black": 2515,
+      "value_opponent": 2516,
+      "value_negative": 2340,
+      "policy_black": 1265,
+      "value_zero": 350,
+      "min_plies": 1,
+      "max_plies": 239,
+      "short_length_counts": {
+        "1": 1,
+        "17": 1
+      }
+    }
+  },
+  "total": {
+    "games": 5000,
+    "full_positions": 441172,
+    "policy": 24988,
+    "value": 49973,
+    "union": 74921,
+    "overlap": 40,
+    "policy_only": 24948,
+    "value_only": 49933,
+    "neither": 366251,
+    "short_lt10": 5,
+    "short_le10": 6,
+    "window_overlap_games": 16,
+    "odd_length_games": 2526,
+    "initial_black_games": 0,
+    "policy_black": 12435,
+    "value_white": 24989,
+    "value_opponent": 24985,
+    "value_negative": 23264,
+    "value_black": 24984,
+    "value_target_player": 24988,
+    "value_positive": 23269,
+    "policy_white": 12553,
+    "value_zero": 3440
+  },
+  "termination_categories": {
+    "train": {
+      "timeout": 411,
+      "resignation": 3062,
+      "draw": 253,
+      "checkmate": 266,
+      "abandoned": 14
+    },
+    "validation": {
+      "resignation": 363,
+      "checkmate": 36,
+      "draw": 35,
+      "timeout": 54,
+      "abandoned": 2
+    },
+    "test": {
+      "resignation": 390,
+      "timeout": 50,
+      "checkmate": 31,
+      "draw": 32,
+      "abandoned": 1
+    }
+  },
+  "examples": {
+    "shorter_than_10": [
+      {
+        "game_id": "game/live/142379620552",
+        "split": "train",
+        "plies": 7,
+        "initial_side": "w",
+        "target_color": "w",
+        "policy_plies": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "value_plies": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_plies": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "value_sides": [
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w"
+        ]
+      },
+      {
+        "game_id": "game/live/147896275048",
+        "split": "train",
+        "plies": 9,
+        "initial_side": "w",
+        "target_color": "w",
+        "policy_plies": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "value_plies": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "overlap_plies": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "value_sides": [
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w"
+        ]
+      },
+      {
+        "game_id": "game/live/166002217438",
+        "split": "train",
+        "plies": 3,
+        "initial_side": "w",
+        "target_color": "w",
+        "policy_plies": [
+          0,
+          2
+        ],
+        "value_plies": [
+          0,
+          1,
+          2
+        ],
+        "overlap_plies": [
+          0,
+          2
+        ],
+        "value_sides": [
+          "w",
+          "b",
+          "w"
+        ]
+      }
+    ],
+    "odd_length": [
+      {
+        "game_id": "game/live/141610742644",
+        "split": "train",
+        "plies": 155,
+        "initial_side": "w",
+        "target_color": "w",
+        "policy_plies": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "value_plies": [
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154
+        ],
+        "overlap_plies": [],
+        "value_sides": [
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w"
+        ]
+      },
+      {
+        "game_id": "game/live/141611202346",
+        "split": "train",
+        "plies": 77,
+        "initial_side": "w",
+        "target_color": "w",
+        "policy_plies": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "value_plies": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76
+        ],
+        "overlap_plies": [],
+        "value_sides": [
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w"
+        ]
+      },
+      {
+        "game_id": "game/live/141611384608",
+        "split": "train",
+        "plies": 61,
+        "initial_side": "w",
+        "target_color": "w",
+        "policy_plies": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "value_plies": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ],
+        "overlap_plies": [],
+        "value_sides": [
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w"
+        ]
+      }
+    ],
+    "black_to_move_initial": [],
+    "overlap": [
+      {
+        "game_id": "game/live/142172474602",
+        "split": "train",
+        "plies": 13,
+        "initial_side": "w",
+        "target_color": "w",
+        "policy_plies": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "value_plies": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "overlap_plies": [
+          4,
+          6,
+          8
+        ],
+        "value_sides": [
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w"
+        ]
+      },
+      {
+        "game_id": "game/live/142379620552",
+        "split": "train",
+        "plies": 7,
+        "initial_side": "w",
+        "target_color": "w",
+        "policy_plies": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "value_plies": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_plies": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "value_sides": [
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w"
+        ]
+      },
+      {
+        "game_id": "game/live/145086262554",
+        "split": "train",
+        "plies": 18,
+        "initial_side": "w",
+        "target_color": "b",
+        "policy_plies": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "value_plies": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "overlap_plies": [
+          9
+        ],
+        "value_sides": [
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b",
+          "w",
+          "b"
+        ]
+      }
+    ]
+  }
+}

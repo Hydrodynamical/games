@@ -46,6 +46,27 @@ The policy loss is cross-entropy against **Hikaru's moves only**. Opponent moves
 
 Each update records pre-update loss, sample counts, full-action policy accuracy, value statistics, and gradient norm. Validation aggregates by example count rather than averaging unequal minibatches. Training/validation policy metrics use the **full action space**, including illegal outputs; the separate MCTS evaluation conditions policy probabilities on legal moves. These are distinct denominators and should not be compared directly.
 
+### Opening policy and late-game value supervision
+
+To teach policy only from Hikaru's turns in the first **10 plies**, and value only from both players' positions in the last **10 plies**, add the two independent windows:
+
+```bash
+PYTHONPATH=chess .venv/bin/python -u -m scr.supervised \
+  --dataset-dir data/hikaru-blitz-5000/prepared \
+  --run-dir runs/hikaru-opening-tail-10 \
+  --epochs 1 --batch-size 128 --hidden 128 --learning-rate 0.001 \
+  --policy-opening-plies 10 --value-tail-plies 10 \
+  --value-weight 1 --seed 1 --threads 4 --device cpu --evaluate-train
+```
+
+One ply is one player's move, so ten opening plies supply at most five Hikaru policy targets. Each example is the position **before** its recorded move. For a game containing `L` recorded plies, policy uses zero-based indices `0` through `9` on Hikaru's turns, and value uses indices `max(0, L - 10)` through `L - 1`. The board after the final recorded move is not an extra example. Short games can contribute overlapping policy/value examples; neither objective duplicates a position within an epoch.
+
+The existing prepared shards and whole-game chronological splits are retained. Full game histories determine the tail boundary even when a game spans shards. Positions eligible for neither objective are omitted from minibatches. Each loss is averaged over its own eligible examples, and validation and optional frozen training evaluations use the same windows. The report distinguishes stored positions from policy targets, value targets, and their union. The unmasked historical behavior remains available by omitting both flags.
+
+Both heads and their shared feature extractor remain trainable. An opening policy example contributes no direct value loss, and a late-game value example outside the opening contributes no direct policy loss, but either objective can change shared features. Late-game labels remain the recorded win/draw/loss from the player-to-move perspective. The last ten plies need not be a chess endgame: resignation, timeouts, and abandonment can leave nonterminal boards. These windows are a training hypothesis, not an established improvement in playing strength.
+
+Start a new run to test this objective from scratch. Continuing an earlier full-game model would retain what it already learned from the rest of the games. Exact `--resume` requires matching windows as well as the existing dataset and optimizer settings. Checkpoint selection still uses validation policy NLL on the selected opening positions; inspect late-game value error separately against its always-zero baseline.
+
 Run folders are protected against overwrite and retain configuration, dataset manifest hash, source snapshots/hashes, updates, validation measurements, and initial/final/best weights. `best.pt` means the lowest validation policy NLL among the starting model, completed epochs, and any best model embedded in the resumed checkpoint. New epoch checkpoints preserve those best weights and selection metadata, so continuation retains an earlier best model. Older checkpoints without this extra state, including the original one-epoch experiment, use their resumed weights as the starting best candidate.
 
 Every `epoch_N.pt` additionally contains Adam state, RNG states, an epoch boundary, and best-model state. Early-stopping counters continue when patience and minimum-delta settings match; changing those settings resets the counter. Resume into a fresh directory with the same dataset and training settings:

@@ -299,16 +299,89 @@ def iter_game_records(dataset_dir, split=None):
                 yield record
 
 
-def iter_batches(dataset_dir, split, batch_size, seed=1, shuffle=False):
+def validate_supervision_windows(policy_opening_plies=None, value_tail_plies=None):
+    """Require positive integer windows; one ply means one player's move."""
+    for name, value in (("policy_opening_plies", policy_opening_plies),
+                        ("value_tail_plies", value_tail_plies)):
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+            raise ValueError(f"{name} must be a positive integer or None")
+
+
+def _supervision_games(dataset_dir):
+    """Return compact metadata keyed by global index from hash-checked histories."""
+    games = {}
+    for record in iter_game_records(dataset_dir):
+        index, moves = record.get("game_index"), record.get("moves")
+        if (isinstance(index, bool) or not isinstance(index, int) or index < 0 or index in games
+                or not isinstance(moves, list) or not moves):
+            raise ValueError("Prepared game indices and full move histories must be valid and unique")
+        if record.get("plies", len(moves)) != len(moves):
+            raise ValueError(f"Prepared game length differs from its full history: {index}")
+        split, target = record.get("split"), record.get("target_color")
+        if split not in SPLITS or target not in {"w", "b"}:
+            raise ValueError(f"Invalid prepared game split or target color: {index}")
+        turn = "w" if chess.Board(record["initial_fen"]).turn else "b"
+        games[index] = (len(moves), split, 0 if turn == target else 1)
+    return games
+
+
+def supervision_counts(dataset_dir, policy_opening_plies=None, value_tail_plies=None):
+    """Count exact objective populations without loading or decoding state tensors.
+
+    Opening and tail windows count individual recorded moves, not move pairs or
+    only the target player's moves. Value labels use both sides' pre-move
+    positions in the recorded tail, including games ended by resignation/time.
+    Overlapping short-game positions contribute once to ``union_positions`` and
+    independently to each applicable objective. Chronological splits stay fixed.
+    """
+    validate_supervision_windows(policy_opening_plies, value_tail_plies)
+    counts = {split: {"games": 0, "positions": 0, "policy_positions": 0,
+                      "value_positions": 0, "union_positions": 0} for split in SPLITS}
+    for length, split, first_target_ply in _supervision_games(dataset_dir).values():
+        opening_end = min(length, policy_opening_plies) if policy_opening_plies is not None else length
+        tail_start = max(0, length - value_tail_plies) if value_tail_plies is not None else 0
+        # Count target-player turns in a prefix, respecting an initial Black turn.
+        prefix_count = lambda end: (end + 1 - first_target_ply) // 2
+        policy = prefix_count(opening_end)
+        value = length - tail_start
+        overlap = policy - prefix_count(min(opening_end, tail_start))
+        row = counts[split]
+        row["games"] += 1
+        row["positions"] += length
+        row["policy_positions"] += policy
+        row["value_positions"] += value
+        row["union_positions"] += policy + value - overlap
+    return {
+        "policy_opening_plies": policy_opening_plies, "value_tail_plies": value_tail_plies,
+        "semantics": {
+            "ply": "one recorded move by one player; zero-based position before that move",
+            "policy": "target-player turns with ply < policy_opening_plies; None means all target-player turns",
+            "value": "both sides with ply >= max(0, full recorded game length - value_tail_plies); None means all positions",
+            "union": "positions eligible for either objective; overlap counted once; chronology and full-history states preserved",
+            "outcome": "recorded PGN outcome from side to move, including resignations/timeouts; no extra terminal position",
+        },
+        "splits": counts,
+    }
+
+
+def iter_batches(dataset_dir, split, batch_size, seed=1, shuffle=False, *,
+                 policy_opening_plies=None, value_tail_plies=None):
     """Yield CPU tensors, loading at most one compact shard plus a minibatch.
 
     Shard order and rows within each shard are shuffled with a private generator;
-    this preserves deterministic runs without touching global RNG state.
+    this preserves deterministic runs without touching global RNG state. Default
+    windows preserve all rows and their original order. With windows, rows are
+    filtered to the union of policy/value eligibility before batching or float
+    decoding. Tail boundaries use complete, hash-checked game histories, never
+    shard-local lengths. ``policy_mask`` and ``value_mask`` remain independent.
     """
+    validate_supervision_windows(policy_opening_plies, value_tail_plies)
     if split not in SPLITS or batch_size < 1:
         raise ValueError("A valid split and positive batch_size are required")
     root = Path(dataset_dir)
     manifest = load_manifest(root)
+    games = (_supervision_games(root) if policy_opening_plies is not None or value_tail_plies is not None
+             else None)
     shards = [row for row in manifest["shards"] if row["split"] == split]
     rng = np.random.default_rng(seed)
     if shuffle:
@@ -322,8 +395,26 @@ def iter_batches(dataset_dir, split, batch_size, seed=1, shuffle=False):
         size = len(arrays["actions"])
         if size != shard["positions"] or arrays["states"].shape != (size, 20, 8, 8):
             raise ValueError(f"Corrupt shard dimensions: {shard['path']}")
-        indices = rng.permutation(size) if shuffle else np.arange(size)
-        for start in range(0, size, batch_size):
+        if any(arrays[name].shape != (size,) for name in ("actions", "values", "policy_mask", "game_indices", "plies")):
+            raise ValueError(f"Corrupt shard vector dimensions: {shard['path']}")
+        policy_mask = arrays["policy_mask"].astype(np.bool_)
+        value_mask = np.ones(size, dtype=np.bool_)
+        if games is not None:
+            try:
+                metadata = [games[int(index)] for index in arrays["game_indices"]]
+            except KeyError as exc:
+                raise ValueError(f"Unknown game index in shard: {shard['path']}") from exc
+            lengths = np.fromiter((row[0] for row in metadata), dtype=np.int64, count=size)
+            if any(row[1] != split for row in metadata) or np.any((arrays["plies"] < 0) | (arrays["plies"] >= lengths)):
+                raise ValueError(f"Shard positions disagree with full game histories: {shard['path']}")
+        if policy_opening_plies is not None:
+            policy_mask &= arrays["plies"] < policy_opening_plies
+        if value_tail_plies is not None:
+            value_mask = arrays["plies"] >= np.maximum(0, lengths - value_tail_plies)
+        indices = np.flatnonzero(policy_mask | value_mask)
+        if shuffle:
+            indices = indices[rng.permutation(len(indices))]
+        for start in range(0, len(indices), batch_size):
             chosen = indices[start:start + batch_size]
             states = torch.from_numpy(arrays["states"][chosen].astype(np.float32))
             states[:, 18].div_(100)
@@ -333,7 +424,8 @@ def iter_batches(dataset_dir, split, batch_size, seed=1, shuffle=False):
                 raise ValueError(f"Invalid action in shard: {shard['path']}")
             yield {"states": states, "actions": actions,
                    "values": torch.from_numpy(arrays["values"][chosen].astype(np.float32)),
-                   "policy_mask": torch.from_numpy(arrays["policy_mask"][chosen].astype(np.bool_)),
+                   "policy_mask": torch.from_numpy(policy_mask[chosen]),
+                   "value_mask": torch.from_numpy(value_mask[chosen]),
                    "game_indices": torch.from_numpy(arrays["game_indices"][chosen].astype(np.int64)),
                    "plies": torch.from_numpy(arrays["plies"][chosen].astype(np.int64))}
 

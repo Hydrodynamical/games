@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "manifest_sha256": "cd796ee9ce0a541d07565c0bcccd27c2c91ef01aea88d26231ba0dbe7636829e",
+  "checks": [
+    "every eligible identity present exactly once",
+    "no ineligible identity emitted",
+    "both head masks exact",
+    "value sign matches recorded outcome and mover",
+    "state side plane matches record mover",
+    "action matches recorded UCI",
+    "split counts match independent streaming counts",
+    "supervision_counts matches independent counts"
+  ],
+  "splits": {
+    "train": {
+      "union": 60028,
+      "policy": 20023,
+      "value": 40042,
+      "overlap": 37,
+      "batches": 959,
+      "unique_identities": 60028
+    },
+    "validation": {
+      "union": 7348,
+      "policy": 2450,
+      "value": 4900,
+      "overlap": 2,
+      "batches": 117,
+      "unique_identities": 7348
+    },
+    "test": {
+      "union": 7545,
+      "policy": 2515,
+      "value": 5031,
+      "overlap": 1,
+      "batches": 122,
+      "unique_identities": 7545
+    }
+  },
+  "duration_seconds": 13.644690166998771
+}

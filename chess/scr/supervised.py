@@ -20,7 +20,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-from .human_data import iter_batches, load_manifest
+from .human_data import iter_batches, load_manifest, supervision_counts
 from .rl_interface import PolicyValueNet, save_model
 
 
@@ -39,35 +39,65 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-def supervised_step(model, optimizer, batch, device='cpu', value_weight=1.0):
-    """One update: player-only move cross entropy plus both-sides value MSE."""
-    if not math.isfinite(value_weight) or value_weight < 0:
-        raise ValueError('value_weight must be finite and nonnegative')
-    model.train()
+def _batch_vectors(batch, device):
+    """Validate independent head masks while ignoring unselected outcome labels."""
     states = batch['states'].to(device)
     actions = batch['actions'].to(device)
     targets = batch['values'].to(device)
-    mask = batch['policy_mask'].to(device=device, dtype=torch.bool)
-    if len(states) == 0 or actions.shape != targets.shape or actions.shape != mask.shape or actions.ndim != 1 or len(actions) != len(states):
+    policy_mask = batch['policy_mask'].to(device)
+    value_mask = batch.get('value_mask', torch.ones_like(targets, dtype=torch.bool)).to(device)
+    if (len(states) == 0 or actions.ndim != 1 or len(actions) != len(states)
+            or any(vector.shape != actions.shape for vector in (targets, policy_mask, value_mask))):
         raise ValueError('Batch vectors must have one entry per state')
-    if not torch.isfinite(states).all() or not torch.isfinite(targets).all() or (targets.abs() > 1).any():
-        raise ValueError('States/targets must be finite and outcome targets in [-1, 1]')
+    for name, mask in (('policy_mask', policy_mask), ('value_mask', value_mask)):
+        if mask.is_complex() or not torch.isfinite(mask).all() or not ((mask == 0) | (mask == 1)).all():
+            raise ValueError(f'{name} must contain booleans or finite 0/1 values')
+    policy_mask, value_mask = policy_mask.bool(), value_mask.bool()
+    selected_targets = targets[value_mask]
+    if not torch.isfinite(states).all():
+        raise ValueError('Nonfinite states')
+    if not torch.isfinite(selected_targets).all() or (selected_targets.abs() > 1).any():
+        raise ValueError('Selected outcome targets must be finite and in [-1, 1]')
+    return states, actions, targets, policy_mask, value_mask
+
+
+def supervised_step(model, optimizer, batch, device='cpu', value_weight=1.0):
+    """Update independent policy/value subsets, each averaged over its own rows.
+
+    Missing value_mask preserves historical all-row value supervision. A head
+    with no selected rows contributes a detached zero and reports no measured
+    loss; its parameters and Adam state remain unchanged. A zero value weight
+    also disconnects that head, while retaining available diagnostic metrics.
+    Policy/value updates can still change their shared trunk.
+    """
+    if not math.isfinite(value_weight) or value_weight < 0:
+        raise ValueError('value_weight must be finite and nonnegative')
+    states, actions, targets, policy_mask, value_mask = _batch_vectors(batch, device)
+    policy_count, value_count = int(policy_mask.sum()), int(value_mask.sum())
+    if not policy_count and not (value_count and value_weight > 0):
+        raise ValueError('Batch has no active supervision')
+    model.train()
     logits, values = model(states)
     values = values.flatten()
     if not torch.isfinite(logits).all() or not torch.isfinite(values).all():
         raise ValueError('Nonfinite model predictions')
-    count = int(mask.sum())
-    policy_loss = F.cross_entropy(logits[mask], actions[mask]) if count else logits.new_zeros(())
-    value_loss = F.mse_loss(values, targets)
-    loss = policy_loss + value_weight * value_loss
+    policy_loss = (F.cross_entropy(logits[policy_mask], actions[policy_mask])
+                   if policy_count else logits.new_zeros(()))
+    selected_values, selected_targets = values[value_mask], targets[value_mask]
+    value_loss = (F.mse_loss(selected_values, selected_targets)
+                  if value_count else values.new_zeros(()))
+    # Multiplying a loss by zero still creates gradients and lets Adam momentum
+    # or weight decay move the head. Leave inactive branches disconnected.
+    loss = policy_loss + (value_weight * value_loss if value_weight > 0 else values.new_zeros(()))
     with torch.no_grad():
         metrics = {
-            'loss': loss.item(), 'policy_loss': policy_loss.item() if count else None,
-            'value_loss': value_loss.item(), 'policy_sample_count': count,
-            'value_sample_count': len(targets),
-            'policy_top1_full_action': (logits[mask].argmax(1) == actions[mask]).float().mean().item() if count else None,
-            'zero_value_baseline_mse': targets.square().mean().item(),
-            'predicted_value_mean': values.mean().item(), 'target_value_mean': targets.mean().item(),
+            'loss': loss.item(), 'policy_loss': policy_loss.item() if policy_count else None,
+            'value_loss': value_loss.item() if value_count else None,
+            'policy_sample_count': policy_count, 'value_sample_count': value_count,
+            'policy_top1_full_action': (logits[policy_mask].argmax(1) == actions[policy_mask]).float().mean().item() if policy_count else None,
+            'zero_value_baseline_mse': selected_targets.square().mean().item() if value_count else None,
+            'predicted_value_mean': selected_values.mean().item() if value_count else None,
+            'target_value_mean': selected_targets.mean().item() if value_count else None,
         }
     optimizer.zero_grad(set_to_none=True)
     loss.backward()
@@ -83,7 +113,7 @@ def supervised_step(model, optimizer, batch, device='cpu', value_weight=1.0):
 
 @torch.inference_mode()
 def evaluate_batches(model, batches, device='cpu'):
-    """Aggregate by example counts, never by unweighted batch means.
+    """Aggregate each head by its selected count, not unweighted batch means.
 
     Move metrics here use all network actions. The separate search evaluator
     reports legal-conditioned human-move prediction on its shared sample.
@@ -94,26 +124,25 @@ def evaluate_batches(model, batches, device='cpu'):
     nll = squared_error = zero_error = absolute_error = predicted_sum = target_sum = 0.0
     try:
         for batch in batches:
-            actions = batch['actions'].to(device)
-            targets = batch['values'].to(device)
-            mask = batch['policy_mask'].to(device=device, dtype=torch.bool)
-            logits, values = model(batch['states'].to(device))
+            states, actions, targets, policy_mask, value_mask = _batch_vectors(batch, device)
+            logits, values = model(states)
             values = values.flatten()
             if not torch.isfinite(logits).all() or not torch.isfinite(values).all():
                 raise ValueError('Nonfinite validation predictions')
-            selected = int(mask.sum())
+            selected = int(policy_mask.sum())
             if selected:
-                selected_logits, selected_actions = logits[mask], actions[mask]
+                selected_logits, selected_actions = logits[policy_mask], actions[policy_mask]
                 nll += float(F.cross_entropy(selected_logits, selected_actions, reduction='sum'))
                 top1 += int((selected_logits.argmax(1) == selected_actions).sum())
                 top5 += int((selected_logits.topk(min(5, logits.shape[1]), dim=1).indices == selected_actions[:, None]).any(1).sum())
                 policy_count += selected
-            value_count += len(targets)
-            squared_error += float((values - targets).square().sum())
-            absolute_error += float((values - targets).abs().sum())
-            zero_error += float(targets.square().sum())
-            predicted_sum += float(values.sum())
-            target_sum += float(targets.sum())
+            selected_values, selected_targets = values[value_mask], targets[value_mask]
+            value_count += int(value_mask.sum())
+            squared_error += float((selected_values - selected_targets).square().sum())
+            absolute_error += float((selected_values - selected_targets).abs().sum())
+            zero_error += float(selected_targets.square().sum())
+            predicted_sum += float(selected_values.sum())
+            target_sum += float(selected_targets.sum())
     finally:
         model.train(was_training)
     return {
@@ -132,7 +161,7 @@ def evaluate_batches(model, batches, device='cpu'):
 def train_supervised(dataset_dir, run_dir, *, epochs=1, batch_size=128, hidden=128,
                      learning_rate=.001, value_weight=1.0, seed=1, threads=4,
                      device='cpu', resume=None, patience=0, min_delta=0.0,
-                     evaluate_train=False):
+                     evaluate_train=False, policy_opening_plies=None, value_tail_plies=None):
     """Run full streaming epochs and checkpoint at every completed epoch.
 
     Resume files contain optimizer/RNG state and an epoch boundary. A fresh
@@ -152,9 +181,14 @@ def train_supervised(dataset_dir, run_dir, *, epochs=1, batch_size=128, hidden=1
         raise ValueError('patience must be a nonnegative integer')
     if not math.isfinite(min_delta) or min_delta < 0:
         raise ValueError('min_delta must be finite and nonnegative')
+    for name, window in (('policy_opening_plies', policy_opening_plies), ('value_tail_plies', value_tail_plies)):
+        if window is not None and (not isinstance(window, int) or isinstance(window, bool) or window < 1):
+            raise ValueError(f'{name} must be a positive integer or None')
+    windows = {'policy_opening_plies': policy_opening_plies, 'value_tail_plies': value_tail_plies}
     dataset_dir, run_dir = Path(dataset_dir).resolve(), Path(run_dir).resolve()
     manifest = load_manifest(dataset_dir)
     manifest_hash = sha256(dataset_dir / 'manifest.json')
+    selected_counts = supervision_counts(dataset_dir, **windows)
     if run_dir.exists() and any(run_dir.iterdir()):
         raise ValueError('Run directory must be empty or new')
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -173,7 +207,8 @@ def train_supervised(dataset_dir, run_dir, *, epochs=1, batch_size=128, hidden=1
         expected = {'dataset_manifest_sha256': manifest_hash, 'batch_size': batch_size,
                     'hidden': hidden, 'seed': seed, 'value_weight': value_weight,
                     'learning_rate': learning_rate, 'threads': threads, 'device': device}
-        if any(state[key] != value for key, value in expected.items()):
+        if (any(state[key] != value for key, value in expected.items())
+                or any(state.get(key) != value for key, value in windows.items())):
             raise ValueError('Resume configuration or dataset does not match checkpoint')
         model.load_state_dict(saved['state_dict'])
         optimizer.load_state_dict(saved['optimizer_state_dict'])
@@ -205,23 +240,27 @@ def train_supervised(dataset_dir, run_dir, *, epochs=1, batch_size=128, hidden=1
               'patience': patience, 'min_delta': min_delta, 'evaluate_train': evaluate_train,
               'batch_size': batch_size, 'hidden': hidden, 'learning_rate': learning_rate,
               'value_weight': value_weight, 'seed': seed, 'threads': threads, 'device': device,
+              **windows, 'supervision_counts': selected_counts,
               'resume': str(resume) if resume else None, 'torch_version': str(torch.__version__),
               'parameter_count': sum(p.numel() for p in model.parameters()),
               'git_commit': commit, 'git_dirty': dirty, 'source_sha256': source_hashes,
               'started_at': datetime.now(timezone.utc).isoformat(),
-              'policy_supervision': 'target player only; cross entropy over all actions',
+              'policy_supervision': ('target player only; cross entropy over all actions; '
+                                     + (f'first {policy_opening_plies} plies of each game' if policy_opening_plies is not None else 'all recorded plies')),
+              'loss_normalization': 'each head averages over its own eligible rows; inactive heads contribute no gradients',
               'checkpoint_selection': 'absolute minimum validation policy NLL among initial model, completed epochs, and inherited best when available',
               'inherited_best_epoch': resume_state.get('best_epoch') if inherited_best_state is not None else None,
               'early_stopping': 'patience counts epochs without a decrease greater than min_delta from the last significant improvement',
-              'value_supervision': 'observed PGN outcome from each side to move; both players',
+              'value_supervision': ('observed PGN outcome from each side to move; both players; '
+                                    + (f'last {value_tail_plies} recorded plies of each game' if value_tail_plies is not None else 'all recorded plies')),
               'value_limitations': 'human outcomes include resignation/timeouts and future mistakes; not minimax labels'}
     write_json(run_dir / 'config.json', config)
     write_json(run_dir / 'dataset_manifest.json', manifest)
     save_model(model, checkpoints / 'initial.pt')
-    initial_validation = evaluate_batches(model, iter_batches(dataset_dir, 'validation', batch_size), device)
+    initial_validation = evaluate_batches(model, iter_batches(dataset_dir, 'validation', batch_size, **windows), device)
     if not initial_validation['policy_sample_count']:
         raise ValueError('Validation split has no target-player positions')
-    initial_training = (evaluate_batches(model, iter_batches(dataset_dir, 'train', batch_size), device)
+    initial_training = (evaluate_batches(model, iter_batches(dataset_dir, 'train', batch_size, **windows), device)
                         if evaluate_train else None)
     # A worse epoch must not displace the starting model as the best candidate.
     best_nll = initial_validation['policy_nll_full_action']
@@ -258,9 +297,12 @@ def train_supervised(dataset_dir, run_dir, *, epochs=1, batch_size=128, hidden=1
             summary.update(stopped_early=True, stop_reason='patience_exhausted')
         for epoch in epoch_range:
             epoch_started = time.monotonic()
-            policy_count = value_count = 0
+            policy_count = value_count = skipped_batches = 0
             policy_sum = value_sum = 0.0
-            for batch in iter_batches(dataset_dir, 'train', batch_size, seed=seed + epoch, shuffle=True):
+            for batch in iter_batches(dataset_dir, 'train', batch_size, seed=seed + epoch, shuffle=True, **windows):
+                if not bool(batch['policy_mask'].any()) and (value_weight == 0 or not bool(batch.get('value_mask', torch.ones_like(batch['values'], dtype=torch.bool)).any())):
+                    skipped_batches += 1
+                    continue
                 update_started = time.monotonic()
                 metrics = supervised_step(model, optimizer, batch, device, value_weight)
                 step += 1
@@ -270,15 +312,15 @@ def train_supervised(dataset_dir, run_dir, *, epochs=1, batch_size=128, hidden=1
                 policy_count += metrics['policy_sample_count']
                 value_count += metrics['value_sample_count']
                 policy_sum += (metrics['policy_loss'] or 0) * metrics['policy_sample_count']
-                value_sum += metrics['value_loss'] * metrics['value_sample_count']
+                value_sum += (metrics['value_loss'] or 0) * metrics['value_sample_count']
                 if step % 100 == 0:
                     print(f'Epoch {epoch}, step {step}: policy CE={policy_sum / max(1, policy_count):.3f}, '
                           f'value MSE={value_sum / max(1, value_count):.3f}, '
                           f'policy/value samples={policy_count}/{value_count}', flush=True)
             if not policy_count:
                 raise ValueError('Training split has no target-player positions')
-            validation = evaluate_batches(model, iter_batches(dataset_dir, 'validation', batch_size), device)
-            training_evaluation = (evaluate_batches(model, iter_batches(dataset_dir, 'train', batch_size), device)
+            validation = evaluate_batches(model, iter_batches(dataset_dir, 'validation', batch_size, **windows), device)
+            training_evaluation = (evaluate_batches(model, iter_batches(dataset_dir, 'train', batch_size, **windows), device)
                                    if evaluate_train else None)
             history.append({'epoch': epoch, 'step': step, 'validation': validation,
                             'training_evaluation': training_evaluation})
@@ -295,7 +337,8 @@ def train_supervised(dataset_dir, run_dir, *, epochs=1, batch_size=128, hidden=1
                 epochs_without_improvement += 1
             should_stop = bool(patience and epochs_without_improvement >= patience)
             state = {key: config[key] for key in ('dataset_manifest_sha256', 'batch_size', 'hidden',
-                                                 'seed', 'value_weight', 'learning_rate', 'threads', 'device')}
+                                                 'seed', 'value_weight', 'learning_rate', 'threads', 'device',
+                                                 'policy_opening_plies', 'value_tail_plies')}
             state.update(completed_epoch=epoch, step=step, best_validation_nll=best_nll, best_epoch=best_epoch,
                          patience=patience, min_delta=min_delta, patience_reference_nll=patience_reference,
                          epochs_without_improvement=epochs_without_improvement)
@@ -313,7 +356,8 @@ def train_supervised(dataset_dir, run_dir, *, epochs=1, batch_size=128, hidden=1
                 save_model(model, checkpoints / 'best.pt')
             epoch_record = {'epoch': epoch, 'step': step, 'policy_samples': policy_count,
                             'value_samples': value_count, 'policy_loss': policy_sum / policy_count,
-                            'value_loss': value_sum / value_count, 'validation': validation,
+                            'value_loss': value_sum / value_count if value_count else None,
+                            'skipped_batches_without_active_supervision': skipped_batches, 'validation': validation,
                             'training_evaluation': training_evaluation, 'best_epoch': best_epoch,
                             'best_validation_nll': best_nll,
                             'epochs_without_improvement': epochs_without_improvement,
@@ -360,6 +404,8 @@ def main(argv=None):
     parser.add_argument('--hidden', type=int, default=128)
     parser.add_argument('--learning-rate', type=float, default=.001)
     parser.add_argument('--value-weight', type=float, default=1.)
+    parser.add_argument('--policy-opening-plies', type=int, default=None, help='Imitate target-player moves only within the first N plies; omitted uses all plies')
+    parser.add_argument('--value-tail-plies', type=int, default=None, help='Supervise value only on the last N recorded plies, both players; omitted uses all plies')
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--threads', type=int, default=4)
     parser.add_argument('--device', choices=('cpu', 'mps', 'cuda'), default='cpu')

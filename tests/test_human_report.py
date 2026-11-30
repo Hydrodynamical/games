@@ -35,6 +35,14 @@ elements.previous.listeners.click();assert.match(elements["position-label"].text
 const flatten=e=>e.textContent+e.children.map(flatten).join(" ");
 assert.match(flatten(elements["matches-table"]),/75.0% \(2 games\)/);
 assert.match(flatten(elements["comparison-table"]),/40.0%/);
+if(JSON.parse(payload).config.policy_opening_plies===10){
+ assert.match(elements.supervision.textContent,/first 10 plies/);
+ assert.match(elements.supervision.textContent,/last 10 plies/);
+ assert.match(flatten(elements["dataset-table"]),/Stored positions/);
+ assert.match(flatten(elements["dataset-table"]),/20,000/);
+ assert.match(flatten(elements["dataset-table"]),/40,000/);
+ assert.match(flatten(elements["dataset-table"]),/59,990/);
+}
 if(JSON.parse(payload).config.start_epoch===1){
  assert.match(flatten(elements["selection-facts"]),/Selected best epoch 2/);
  assert.match(elements["stopping-note"].textContent,/Stopped early: patience exhausted/);
@@ -139,6 +147,32 @@ class HumanReportTests(unittest.TestCase):
             self.assertEqual(data["evaluations"]["final"]["summary"]["heldout"]["all"]["raw_legal_nll"], 2.)
             self.assertIn("not an equal-time comparison", document)
             self.assertIn("all 4,480 action outputs", document)
+
+    def test_windowed_report_distinguishes_stored_and_supervised_positions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.fixture(directory)
+            config = {"epochs": 1, "policy_opening_plies": 10, "value_tail_plies": 10,
+                      "supervision_counts": {"splits": {"train": {
+                          "policy_positions": 20000, "value_positions": 40000,
+                          "union_positions": 59990}}}}
+            (root / "config.json").write_text(json.dumps(config))
+            _, data = read_report(generate_report(root))
+            scope = data["supervision"]
+            self.assertIn("first 10 plies", scope["description"])
+            self.assertIn("last 10 plies", scope["description"])
+            row = scope["splits"][0]
+            self.assertEqual(row["stored_positions"], 200000)
+            self.assertEqual(row["policy_positions"], 20000)
+            self.assertEqual(row["value_positions"], 40000)
+            self.assertEqual(row["union_positions"], 59990)
+            if shutil.which("node"):
+                subprocess.run([shutil.which("node"), "-e", DOM_HARNESS, str(root / "report.html")],
+                               check=True, capture_output=True, text=True)
+            config.pop("supervision_counts")
+            (root / "config.json").write_text(json.dumps(config))
+            _, data = read_report(generate_report(root))
+            self.assertIsNone(data["supervision"]["splits"][0]["value_positions"])
+            self.assertIsNone(data["supervision"]["splits"][0]["policy_positions"])
 
     def test_resume_metadata_frozen_checkpoint_gaps_and_early_stop_are_retained(self):
         with tempfile.TemporaryDirectory() as directory:
