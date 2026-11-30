@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "status": "completed",
+  "started_at": "2026-11-30T15:56:58.533848+00:00",
+  "updated_at": "2026-11-30T16:20:10.537108+00:00",
+  "games_completed": 100,
+  "termination_counts": {
+    "checkmate": 82,
+    "insufficient_material": 12,
+    "fifty_move_rule": 3,
+    "move_limit": 1,
+    "stalemate": 1,
+    "threefold_repetition": 1
+  },
+  "actual_draws": 17,
+  "decisive_games": 82,
+  "move_limit_games": 1,
+  "move_limit_fraction": 0.01,
+  "positions_generated": 16115,
+  "cutoff_target_positions": 400,
+  "cutoff_target_fraction": 0.024821594787465096,
+  "cutoff_value_policy": "draw",
+  "policy_target_positions": 16115,
+  "value_target_positions": 16115,
+  "excluded_value_positions": 0,
+  "policy_samples_seen": 50688,
+  "value_samples_seen": 50688,
+  "mean_plies": 161.15,
+  "self_play_seconds": 758.5958480790432,
+  "optimizer_steps": 792,
+  "last_update": {
+    "loss": 6.4534406661987305,
+    "policy_loss": 6.011044502258301,
+    "value_loss": 0.4423959255218506,
+    "policy_target_entropy": 3.033536672592163,
+    "policy_kl": 2.9775078296661377,
+    "policy_top1_agreement": 0.078125,
+    "policy_sample_count": 64,
+    "value_sample_count": 64,
+    "value_sample_fraction": 1.0,
+    "value_metrics_available": true,
+    "predicted_value_mean": 0.13561442494392395,
+    "predicted_value_std": 0.2814328074455261,
+    "target_value_mean": 0.046875,
+    "target_value_std": 0.7165387272834778,
+    "value_mae": 0.5271678566932678,
+    "zero_value_baseline_mse": 0.515625,
+    "learning_rate": 0.0001,
+    "gradient_norm": 2.653958979548177,
+    "game": 100,
+    "step": 792,
+    "batch_size": 64,
+    "buffer_size": 16115,
+    "duration_seconds": 0.0597693750023609,
+    "cutoff_target_fraction": 0.046875,
+    "excluded_value_fraction": 0.0,
+    "cutoff_value_target_fraction": 0.046875,
+    "value_target_win_fraction": 0.28125,
+    "value_target_loss_fraction": 0.234375,
+    "value_target_draw_fraction": 0.484375,
+    "target_win_fraction": 0.28125,
+    "target_loss_fraction": 0.234375,
+    "actual_draw_target_fraction": 0.4375
+  },
+  "checkpoints": [
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_0.pt",
+      "game": 0,
+      "step": 0
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_10.pt",
+      "game": 10,
+      "step": 72
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_20.pt",
+      "game": 20,
+      "step": 152
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_30.pt",
+      "game": 30,
+      "step": 232
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_40.pt",
+      "game": 40,
+      "step": 312
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_50.pt",
+      "game": 50,
+      "step": 392
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_60.pt",
+      "game": 60,
+      "step": 472
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_70.pt",
+      "game": 70,
+      "step": 552
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_80.pt",
+      "game": 80,
+      "step": 632
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_90.pt",
+      "game": 90,
+      "step": 712
+    },
+    {
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_100.pt",
+      "game": 100,
+      "step": 792
+    }
+  ],
+  "replay": {
+    "positions": 16115,
+    "cutoff_positions": 400,
+    "draw_positions": 5456,
+    "decisive_positions": 10259,
+    "policy_target_positions": 16115,
+    "value_target_positions": 16115,
+    "excluded_value_positions": 0
+  },
+  "error": null
+}

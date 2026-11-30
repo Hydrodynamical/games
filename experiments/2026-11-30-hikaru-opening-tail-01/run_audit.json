@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "run_dir": "runs/2026-11-30-hikaru-opening-tail-01",
+  "manifest_sha256": "cd796ee9ce0a541d07565c0bcccd27c2c91ef01aea88d26231ba0dbe7636829e",
+  "source_files_hash_verified": 21,
+  "current_source_changed_since_run": [],
+  "policy_opening_plies": 10,
+  "value_tail_plies": 10,
+  "optimizer_updates": 492,
+  "expected_shard_batched_updates": 492,
+  "train_policy_samples": 20023,
+  "train_value_samples": 40042,
+  "train_unique_union_positions": 60028,
+  "training_update_mean_policy_loss": 3.3490557853309793,
+  "training_update_mean_value_loss": 0.8992783334665345,
+  "validation_policy_samples": 2450,
+  "validation_value_samples": 4900,
+  "validation_initial": {
+    "policy_sample_count": 2450,
+    "value_sample_count": 4900,
+    "policy_nll_full_action": 8.415064211475606,
+    "policy_top1_full_action": 0.0,
+    "policy_top5_full_action": 0.0,
+    "value_mse": 0.9240790456655074,
+    "value_mae": 0.925557016645159,
+    "zero_value_baseline_mse": 0.9224489795918367,
+    "predicted_value_mean": -0.04016317248344421,
+    "target_value_mean": 0.0
+  },
+  "validation_final": {
+    "policy_sample_count": 2450,
+    "value_sample_count": 4900,
+    "policy_nll_full_action": 2.9069168028539543,
+    "policy_top1_full_action": 0.24244897959183673,
+    "policy_top5_full_action": 0.5551020408163265,
+    "value_mse": 0.8514403736348055,
+    "value_mae": 0.8448485432838907,
+    "zero_value_baseline_mse": 0.9224489795918367,
+    "predicted_value_mean": -0.16974300014729402,
+    "target_value_mean": 0.0
+  },
+  "validation_zero_baseline_from_recorded_labels": 0.9224489795918367,
+  "validation_value_mse_relative_improvement_over_zero": 0.07697835601536562,
+  "checkpoints_same_weights": [
+    "best.pt",
+    "final.pt",
+    "epoch_1.pt",
+    "epoch_1.pt:best_state_dict"
+  ],
+  "initial_checkpoint_has_different_weights": true,
+  "checkpoint_sha256": {
+    "initial.pt": "f375d8ebfc9de152786471effc815224c7b542320e2d534bc3906a83d1244d48",
+    "best.pt": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05",
+    "final.pt": "6c8ae9f58daf64c23ecef540e7165fb9c10144e7f43398d7f965f03683affbcf",
+    "epoch_1.pt": "8ce0261d0a9ee23ea8493e46179aac2c55236186c1861f2800ddde4c50f9b5d3"
+  },
+  "checkpoint_training_state_matches_config": true,
+  "test_metrics_evaluated": false,
+  "caveats": [
+    "validation metrics use only selected opening/tail populations",
+    "best checkpoint selected by validation policy NLL, not value MSE",
+    "outcomes include resignation/timeouts; no playing-strength match performed",
+    "policy loss averages within eligible policy rows; value loss averages separately within value rows"
+  ]
+}

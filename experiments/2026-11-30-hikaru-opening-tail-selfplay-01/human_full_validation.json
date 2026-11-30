@@ -1,0 +1,55 @@
+{
+  "config": {
+    "dataset": "data/hikaru-blitz-5000/prepared",
+    "split": "validation",
+    "policy_opening_plies": null,
+    "value_tail_plies": null,
+    "dataset_manifest_sha256": "cd796ee9ce0a541d07565c0bcccd27c2c91ef01aea88d26231ba0dbe7636829e",
+    "policy_population": "Hikaru turns across full recorded games; full-action probabilities",
+    "value_population": "Both players across full recorded games; recorded PGN outcomes",
+    "window_semantics": "One ply is one player move. Use pre-move positions; tail boundaries use the complete recorded game.",
+    "expected_policy_sample_count": 22076,
+    "expected_value_sample_count": 43968,
+    "games": 490,
+    "used_for_selection": false,
+    "previous_use_note": "Validation was previously inspected and used to monitor/select the supervised initialization; these are retention diagnostics, not untouched test evidence.",
+    "diagnostic_role": "secondary whole-game validation",
+    "limitations": [
+      "Validation was previously inspected and used to monitor/select the supervised initialization; these are retention diagnostics, not untouched test evidence.",
+      "Human outcomes include resignations/timeouts and are not perfect-play values.",
+      "Full-game policy imitation includes middle/tail positions absent from supervised policy training; it is descriptive and is not playing strength."
+    ]
+  },
+  "baseline": {
+    "checkpoint": "runs/2026-11-30-hikaru-opening-tail-01/checkpoints/best.pt",
+    "checkpoint_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05",
+    "metrics": {
+      "policy_sample_count": 22076,
+      "value_sample_count": 43968,
+      "policy_nll_full_action": 9.820449979090565,
+      "policy_top1_full_action": 0.033475267258561335,
+      "policy_top5_full_action": 0.09793440840732016,
+      "value_mse": 0.9509584537152813,
+      "value_mae": 0.873849077559628,
+      "zero_value_baseline_mse": 0.8948553493449781,
+      "predicted_value_mean": -0.1507952883026225,
+      "target_value_mean": 0.004798944687045123
+    }
+  },
+  "candidate": {
+    "checkpoint": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_100.pt",
+    "checkpoint_sha256": "ae1f6520112833ea3c3626c457a8e522024ed45dfb370f9f45a29faa9d158e1b",
+    "metrics": {
+      "policy_sample_count": 22076,
+      "value_sample_count": 43968,
+      "policy_nll_full_action": 6.257965753855621,
+      "policy_top1_full_action": 0.02908135531799239,
+      "policy_top5_full_action": 0.10436673310382316,
+      "value_mse": 0.9901921758875576,
+      "value_mae": 0.9192857980034064,
+      "zero_value_baseline_mse": 0.8948553493449781,
+      "predicted_value_mean": 0.07726944368359737,
+      "target_value_mean": 0.004798944687045123
+    }
+  }
+}

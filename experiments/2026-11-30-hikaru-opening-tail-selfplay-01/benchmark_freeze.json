@@ -1,0 +1,64 @@
+{
+  "recorded_at": "2026-11-30T15:56:40.751606+00:00",
+  "benchmark": "runs/2026-11-30-hikaru-opening-tail-value-benchmark-01",
+  "manifest_sha256": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591",
+  "games_sha256": "53456af21a9b99ccf69f1cf4da0114cf0d50a34e69b0dee54e0d4ea68122aec9",
+  "checkpoint_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05",
+  "protocol_sha256": "d727d28ee3cf0392272692d4aca04b37ac78770b4faf01728ac30a38b7a32e71",
+  "benchmark_started_at": "2026-11-30T15:54:01.588936+00:00",
+  "benchmark_completed_at": "2026-11-30T15:55:59.920729+00:00",
+  "counts": {
+    "games": 20,
+    "completed_games": 20,
+    "unresolved_games": 0,
+    "decisive_games": 15,
+    "actual_draws": 5,
+    "positions": 2636,
+    "eligible_value_positions": 2636,
+    "excluded_value_positions": 0,
+    "result_counts": {
+      "1-0": 9,
+      "0-1": 6,
+      "1/2-1/2": 5
+    },
+    "termination_counts": {
+      "checkmate": 15,
+      "threefold_repetition": 2,
+      "insufficient_material": 1,
+      "stalemate": 2
+    },
+    "excluded_game_reasons": {}
+  },
+  "training_has_started": false,
+  "independent_audit": {
+    "engine": "python-chess",
+    "version": "1.11.2",
+    "games": 20,
+    "legal_moves_verified": 2636,
+    "final_fens_verified": 20,
+    "outcomes_verified": 20,
+    "executed_source_hashes_verified": [
+      "chess/scr/__init__.py",
+      "chess/scr/chess_engine.py",
+      "chess/scr/experiment.py",
+      "chess/scr/mcts.py",
+      "chess/scr/rl_interface.py",
+      "chess/scr/self_play.py",
+      "chess/scr/value_benchmark.py"
+    ],
+    "auxiliary_source_changes": [
+      {
+        "path": "chess/scr/main.py",
+        "at_benchmark_start_sha256": "8840a2698efe8abdfc1d3c0720fdac766065e8e21bfe972805c29e72b1943a63",
+        "at_audit_sha256": "6e8427d3e8268b5b0cc3a407b51762daaccbfd4964caf8f8017c162417a3bc23",
+        "note": "Not imported by benchmark generation; manifest preserves the original start hash."
+      },
+      {
+        "path": "chess/scr/selfplay_report.py",
+        "at_benchmark_start_sha256": "43644dc5fa058b541e36618ae031cedec4e28ad7b42abe96e808bea07c4a0a0e",
+        "at_audit_sha256": "464b63ea2087952c34d60f0173582cffb4d06de0e9b2b9f73b438670b642d3bf",
+        "note": "Not imported by benchmark generation; manifest preserves the original start hash."
+      }
+    ]
+  }
+}

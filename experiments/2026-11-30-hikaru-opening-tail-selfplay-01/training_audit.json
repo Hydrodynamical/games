@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "audit_kind": "independent_final_training_audit",
+  "recorded_at": "2026-11-30T16:22:45.244661+00:00",
+  "status": "passed",
+  "run": "runs/2026-11-30-hikaru-opening-tail-selfplay-01",
+  "checks": {
+    "all_training_moves_legal": true,
+    "no_moves_after_terminal_under_engine_convention": true,
+    "all_final_fens_and_endings_exact": true,
+    "trace_positions_moves_and_legal_choices_valid": true,
+    "all_game_replay_and_optimizer_step_counts_consistent": true,
+    "all_update_loss_and_target_metric_identities_consistent": true,
+    "all_cutoff_positions_retained_for_value_training": true,
+    "checkpoint_schedule_tensor_schema_and_finite_weights_valid": true,
+    "checkpoint_zero_equals_supervised_exactly": true,
+    "all_probe_values_match_recorded_checkpoints": true,
+    "source_snapshots_match_recorded_hashes": true,
+    "protocol_and_freeze_identity_preserved": true,
+    "benchmark_frozen_before_training": true,
+    "no_identical_full_game_history_between_training_and_benchmark": true
+  },
+  "rules_oracle": {
+    "package": "python-chess",
+    "version": "1.11.2",
+    "draw_convention": "checkmate then stalemate then insufficient material, current threefold repetition, current fifty-move eligibility; no prospective draw claims"
+  },
+  "counts": {
+    "games": 100,
+    "legal_moves_verified": 16115,
+    "final_fens_verified": 100,
+    "trace_games": 11,
+    "trace_positions_verified": 1624,
+    "termination_counts": {
+      "checkmate": 82,
+      "insufficient_material": 12,
+      "fifty_move_rule": 3,
+      "move_limit": 1,
+      "stalemate": 1,
+      "threefold_repetition": 1
+    },
+    "outcome_counts": {
+      "0-1": 41,
+      "1/2-1/2": 17,
+      "1-0": 41,
+      "*": 1
+    },
+    "decisive_positions": 10259,
+    "actual_draw_positions": 5456,
+    "cutoff_positions": 400,
+    "policy_target_positions": 16115,
+    "value_target_positions": 16115,
+    "updates": 792,
+    "policy_samples_seen": 50688,
+    "value_samples_seen": 50688,
+    "checkpoints": 11,
+    "probe_records": 11,
+    "probe_positions": 66,
+    "source_snapshots": 28
+  },
+  "warmup": {
+    "game_1_positions": 48,
+    "game_1_updates": 0,
+    "game_2_cumulative_positions": 404,
+    "first_update_game": 2,
+    "updates_per_game_after_warmup": 8
+  },
+  "initial_audit_sha256": "c151efed781486872c60c863abdcfdd45afe5a0e9620a241f04c4d62060140bc",
+  "baseline_checkpoint_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05",
+  "final_checkpoint_sha256": "ae1f6520112833ea3c3626c457a8e522024ed45dfb370f9f45a29faa9d158e1b",
+  "max_probe_value_error_cpu1": 0,
+  "timestamps": {
+    "benchmark_completed_at": "2026-11-30T15:55:59.920729+00:00",
+    "benchmark_frozen_at": "2026-11-30T15:56:40.751606+00:00",
+    "training_started_at": "2026-11-30T15:56:58.533848+00:00",
+    "training_completed_at": "2026-11-30T16:20:10.537108+00:00"
+  },
+  "input_sha256": {
+    "config.json": "b7a1a20f2a813cf35d8a8a9ec6c6cba6d798e6df7c68d545b79029912069659f",
+    "summary.json": "7aa01d47958982284c67bf20bde8d683902c420e3e63accc87dd1fb7c7e247bb",
+    "games.jsonl": "3e606a47104150b1fa8cc5c8ada044c3263e6eba4fb7e4a9c83b8205690a921c",
+    "updates.jsonl": "8552ea6f2af5ab05234bd9efaac47c08186c971e21a592b760a899a7c97e0b1a",
+    "probes.jsonl": "35512e7541252dd32097be7f70e0ba597e96d2de83db05793c96d540ca9900bb"
+  },
+  "checkpoints": [
+    {
+      "game": 0,
+      "step": 0,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_0.pt",
+      "sha256": "e7c26515769f202cbecd471c2df02261a0025d1629ded0975f865bdfac205c91",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 0,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 10,
+      "step": 72,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_10.pt",
+      "sha256": "b7e42384161395b668ac14041129ea10188b0e85ba5a07313aeb49a9c7404667",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 20,
+      "step": 152,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_20.pt",
+      "sha256": "42781585e8d747f0cbea0c2525d5ee7175e3a8f04c53e5b0b3504bf34bbe14a3",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 30,
+      "step": 232,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_30.pt",
+      "sha256": "1b817325063c4de499dcbf576de9a97dcf9f0c3511e9bed43ca0f95cf5301a88",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 40,
+      "step": 312,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_40.pt",
+      "sha256": "6505655b163c8c603712d99de496f96038d094f33f371dd0b888d0ae3d3301dc",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 50,
+      "step": 392,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_50.pt",
+      "sha256": "859e9169c40c37cd986c9778d1aa7fcaff4dfc58c497443f33e12d667cc0a2c4",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 60,
+      "step": 472,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_60.pt",
+      "sha256": "8e88bca797f3b1ab444dd2281d01bb8bf6881e058052fd2a3beb83eb02933414",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 70,
+      "step": 552,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_70.pt",
+      "sha256": "8d3afd3f2b1c8c1629f61164def5132d93978de620c9743646b60beb019c5830",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 80,
+      "step": 632,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_80.pt",
+      "sha256": "1e6937794b2a97c17621fd1b4520c7ad667432f427c29a3ea42722cc2287987c",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 90,
+      "step": 712,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_90.pt",
+      "sha256": "c5479155fd682461fc34809886abaded65ccd203231b4d85940dd1efbb99a89c",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    },
+    {
+      "game": 100,
+      "step": 792,
+      "path": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_100.pt",
+      "sha256": "ae1f6520112833ea3c3626c457a8e522024ed45dfb370f9f45a29faa9d158e1b",
+      "tensor_count": 16,
+      "parameter_elements": 10030913,
+      "tensors_changed_from_supervised": 16,
+      "probe_positions_verified": 6,
+      "max_raw_probe_value_error_cpu1": 0.0
+    }
+  ],
+  "games": [
+    {
+      "game": 1,
+      "plies": 48,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 0,
+      "step_after_updates": 0,
+      "trace_positions_verified": 48
+    },
+    {
+      "game": 2,
+      "plies": 356,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 0,
+      "step_after_updates": 8,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 3,
+      "plies": 26,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 8,
+      "step_after_updates": 16,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 4,
+      "plies": 340,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 16,
+      "step_after_updates": 24,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 5,
+      "plies": 63,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 24,
+      "step_after_updates": 32,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 6,
+      "plies": 107,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 32,
+      "step_after_updates": 40,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 7,
+      "plies": 169,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 40,
+      "step_after_updates": 48,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 8,
+      "plies": 110,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 48,
+      "step_after_updates": 56,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 9,
+      "plies": 99,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 56,
+      "step_after_updates": 64,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 10,
+      "plies": 121,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 64,
+      "step_after_updates": 72,
+      "trace_positions_verified": 121
+    },
+    {
+      "game": 11,
+      "plies": 171,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 72,
+      "step_after_updates": 80,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 12,
+      "plies": 70,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 80,
+      "step_after_updates": 88,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 13,
+      "plies": 356,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 88,
+      "step_after_updates": 96,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 14,
+      "plies": 15,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 96,
+      "step_after_updates": 104,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 15,
+      "plies": 112,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 104,
+      "step_after_updates": 112,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 16,
+      "plies": 284,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 112,
+      "step_after_updates": 120,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 17,
+      "plies": 310,
+      "termination": "fifty_move_rule",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 120,
+      "step_after_updates": 128,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 18,
+      "plies": 48,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 128,
+      "step_after_updates": 136,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 19,
+      "plies": 147,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 136,
+      "step_after_updates": 144,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 20,
+      "plies": 99,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 144,
+      "step_after_updates": 152,
+      "trace_positions_verified": 99
+    },
+    {
+      "game": 21,
+      "plies": 192,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 152,
+      "step_after_updates": 160,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 22,
+      "plies": 143,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 160,
+      "step_after_updates": 168,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 23,
+      "plies": 71,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 168,
+      "step_after_updates": 176,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 24,
+      "plies": 102,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 176,
+      "step_after_updates": 184,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 25,
+      "plies": 359,
+      "termination": "fifty_move_rule",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 184,
+      "step_after_updates": 192,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 26,
+      "plies": 90,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 192,
+      "step_after_updates": 200,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 27,
+      "plies": 52,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 200,
+      "step_after_updates": 208,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 28,
+      "plies": 157,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 208,
+      "step_after_updates": 216,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 29,
+      "plies": 78,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 216,
+      "step_after_updates": 224,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 30,
+      "plies": 45,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 224,
+      "step_after_updates": 232,
+      "trace_positions_verified": 45
+    },
+    {
+      "game": 31,
+      "plies": 160,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 232,
+      "step_after_updates": 240,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 32,
+      "plies": 400,
+      "termination": "move_limit",
+      "outcome": "*",
+      "step_before_updates": 240,
+      "step_after_updates": 248,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 33,
+      "plies": 282,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 248,
+      "step_after_updates": 256,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 34,
+      "plies": 57,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 256,
+      "step_after_updates": 264,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 35,
+      "plies": 139,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 264,
+      "step_after_updates": 272,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 36,
+      "plies": 103,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 272,
+      "step_after_updates": 280,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 37,
+      "plies": 50,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 280,
+      "step_after_updates": 288,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 38,
+      "plies": 173,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 288,
+      "step_after_updates": 296,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 39,
+      "plies": 330,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 296,
+      "step_after_updates": 304,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 40,
+      "plies": 203,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 304,
+      "step_after_updates": 312,
+      "trace_positions_verified": 203
+    },
+    {
+      "game": 41,
+      "plies": 157,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 312,
+      "step_after_updates": 320,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 42,
+      "plies": 48,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 320,
+      "step_after_updates": 328,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 43,
+      "plies": 80,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 328,
+      "step_after_updates": 336,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 44,
+      "plies": 148,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 336,
+      "step_after_updates": 344,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 45,
+      "plies": 76,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 344,
+      "step_after_updates": 352,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 46,
+      "plies": 5,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 352,
+      "step_after_updates": 360,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 47,
+      "plies": 193,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 360,
+      "step_after_updates": 368,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 48,
+      "plies": 392,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 368,
+      "step_after_updates": 376,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 49,
+      "plies": 153,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 376,
+      "step_after_updates": 384,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 50,
+      "plies": 183,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 384,
+      "step_after_updates": 392,
+      "trace_positions_verified": 183
+    },
+    {
+      "game": 51,
+      "plies": 258,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 392,
+      "step_after_updates": 400,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 52,
+      "plies": 160,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 400,
+      "step_after_updates": 408,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 53,
+      "plies": 175,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 408,
+      "step_after_updates": 416,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 54,
+      "plies": 135,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 416,
+      "step_after_updates": 424,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 55,
+      "plies": 69,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 424,
+      "step_after_updates": 432,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 56,
+      "plies": 122,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 432,
+      "step_after_updates": 440,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 57,
+      "plies": 80,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 440,
+      "step_after_updates": 448,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 58,
+      "plies": 152,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 448,
+      "step_after_updates": 456,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 59,
+      "plies": 86,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 456,
+      "step_after_updates": 464,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 60,
+      "plies": 134,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 464,
+      "step_after_updates": 472,
+      "trace_positions_verified": 134
+    },
+    {
+      "game": 61,
+      "plies": 208,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 472,
+      "step_after_updates": 480,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 62,
+      "plies": 166,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 480,
+      "step_after_updates": 488,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 63,
+      "plies": 133,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 488,
+      "step_after_updates": 496,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 64,
+      "plies": 27,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 496,
+      "step_after_updates": 504,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 65,
+      "plies": 135,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 504,
+      "step_after_updates": 512,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 66,
+      "plies": 370,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 512,
+      "step_after_updates": 520,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 67,
+      "plies": 131,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 520,
+      "step_after_updates": 528,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 68,
+      "plies": 54,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 528,
+      "step_after_updates": 536,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 69,
+      "plies": 238,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 536,
+      "step_after_updates": 544,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 70,
+      "plies": 240,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 544,
+      "step_after_updates": 552,
+      "trace_positions_verified": 240
+    },
+    {
+      "game": 71,
+      "plies": 217,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 552,
+      "step_after_updates": 560,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 72,
+      "plies": 351,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 560,
+      "step_after_updates": 568,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 73,
+      "plies": 245,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 568,
+      "step_after_updates": 576,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 74,
+      "plies": 220,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 576,
+      "step_after_updates": 584,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 75,
+      "plies": 61,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 584,
+      "step_after_updates": 592,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 76,
+      "plies": 132,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 592,
+      "step_after_updates": 600,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 77,
+      "plies": 176,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 600,
+      "step_after_updates": 608,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 78,
+      "plies": 299,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 608,
+      "step_after_updates": 616,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 79,
+      "plies": 135,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 616,
+      "step_after_updates": 624,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 80,
+      "plies": 52,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 624,
+      "step_after_updates": 632,
+      "trace_positions_verified": 52
+    },
+    {
+      "game": 81,
+      "plies": 219,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 632,
+      "step_after_updates": 640,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 82,
+      "plies": 245,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 640,
+      "step_after_updates": 648,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 83,
+      "plies": 63,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 648,
+      "step_after_updates": 656,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 84,
+      "plies": 82,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 656,
+      "step_after_updates": 664,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 85,
+      "plies": 315,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 664,
+      "step_after_updates": 672,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 86,
+      "plies": 36,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 672,
+      "step_after_updates": 680,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 87,
+      "plies": 108,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 680,
+      "step_after_updates": 688,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 88,
+      "plies": 196,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 688,
+      "step_after_updates": 696,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 89,
+      "plies": 187,
+      "termination": "stalemate",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 696,
+      "step_after_updates": 704,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 90,
+      "plies": 326,
+      "termination": "fifty_move_rule",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 704,
+      "step_after_updates": 712,
+      "trace_positions_verified": 326
+    },
+    {
+      "game": 91,
+      "plies": 141,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 712,
+      "step_after_updates": 720,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 92,
+      "plies": 94,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 720,
+      "step_after_updates": 728,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 93,
+      "plies": 384,
+      "termination": "insufficient_material",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 728,
+      "step_after_updates": 736,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 94,
+      "plies": 256,
+      "termination": "threefold_repetition",
+      "outcome": "1/2-1/2",
+      "step_before_updates": 736,
+      "step_after_updates": 744,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 95,
+      "plies": 135,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 744,
+      "step_after_updates": 752,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 96,
+      "plies": 202,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 752,
+      "step_after_updates": 760,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 97,
+      "plies": 206,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 760,
+      "step_after_updates": 768,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 98,
+      "plies": 40,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 768,
+      "step_after_updates": 776,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 99,
+      "plies": 74,
+      "termination": "checkmate",
+      "outcome": "0-1",
+      "step_before_updates": 776,
+      "step_after_updates": 784,
+      "trace_positions_verified": 0
+    },
+    {
+      "game": 100,
+      "plies": 173,
+      "termination": "checkmate",
+      "outcome": "1-0",
+      "step_before_updates": 784,
+      "step_after_updates": 792,
+      "trace_positions_verified": 173
+    }
+  ],
+  "limitations": [
+    "Training minibatch tensors and optimizer state are not archived; sample provenance is checked through the executed source, replay-size logs and metric identities, not a full optimizer replay.",
+    "Raw probe values were recomputed on CPU with one thread; absolute tolerance 5e-6 permits thread-reduction roundoff. Tactical search outputs were checked for legal moves/expected-result consistency rather than rerunning every search.",
+    "Cutoff outcomes remain unknown for evaluation, but the 400 cutoff positions retain zero value targets in this training run as requested."
+  ]
+}

@@ -1,0 +1,1940 @@
+[
+  {
+    "game": 0,
+    "checkpoint": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_0.pt",
+    "checkpoint_sha256": "e7c26515769f202cbecd471c2df02261a0025d1629ded0975f865bdfac205c91",
+    "metrics": {
+      "games": 20,
+      "completed_games": 20,
+      "excluded_unknown_outcome_games": 0,
+      "excluded_unknown_outcome_positions": 0,
+      "termination_counts": {
+        "checkmate": 15,
+        "threefold_repetition": 2,
+        "insufficient_material": 1,
+        "stalemate": 2
+      },
+      "result_counts": {
+        "1-0": 9,
+        "0-1": 6,
+        "1/2-1/2": 5
+      },
+      "value_perspective": "player to move",
+      "aggregation": "sample-weighted over every pre-move position of completed games",
+      "target_interpretation": "Observed outcomes under the frozen baseline stochastic benchmark policy; not perfect-play labels",
+      "all": {
+        "positions": 2636,
+        "games": 20,
+        "baseline": {
+          "mse": 0.6386305710960423,
+          "mae": 0.6603527717969425,
+          "mean_prediction": -0.09711199417576136,
+          "mean_absolute_prediction": 0.36150147416862966
+        },
+        "candidate": {
+          "mse": 0.6386305710960423,
+          "mae": 0.6603527717969425,
+          "mean_prediction": -0.09711199417576136,
+          "mean_absolute_prediction": 0.36150147416862966
+        },
+        "zero": {
+          "mse": 0.5641122913505311,
+          "mae": 0.5641122913505311,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": 0.0,
+        "candidate_minus_baseline_mae": 0.0
+      },
+      "by_phase": {
+        "opening": {
+          "positions": 400,
+          "games": 20,
+          "baseline": {
+            "mse": 0.7951570605307904,
+            "mae": 0.754523838745663,
+            "mean_prediction": -0.004312303281622008,
+            "mean_absolute_prediction": 0.4434898158314172
+          },
+          "candidate": {
+            "mse": 0.7951570605307904,
+            "mae": 0.754523838745663,
+            "mean_prediction": -0.004312303281622008,
+            "mean_absolute_prediction": 0.4434898158314172
+          },
+          "zero": {
+            "mse": 0.75,
+            "mae": 0.75,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        },
+        "later": {
+          "positions": 2236,
+          "games": 20,
+          "baseline": {
+            "mse": 0.6106294101953718,
+            "mae": 0.6435064270833969,
+            "mean_prediction": -0.11371301222480237,
+            "mean_absolute_prediction": 0.3468345078604387
+          },
+          "candidate": {
+            "mse": 0.6106294101953718,
+            "mae": 0.6435064270833969,
+            "mean_prediction": -0.11371301222480237,
+            "mean_absolute_prediction": 0.3468345078604387
+          },
+          "zero": {
+            "mse": 0.5308586762075134,
+            "mae": 0.5308586762075134,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        }
+      },
+      "by_target_outcome": {
+        "win": {
+          "positions": 748,
+          "games": 15,
+          "baseline": {
+            "mse": 1.130418958666115,
+            "mae": 0.9722691704090317,
+            "mean_prediction": 0.027730829590968266,
+            "mean_absolute_prediction": 0.3627192263115903
+          },
+          "candidate": {
+            "mse": 1.130418958666115,
+            "mae": 0.9722691704090317,
+            "mean_prediction": 0.027730829590968266,
+            "mean_absolute_prediction": 0.3627192263115903
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        },
+        "loss": {
+          "positions": 739,
+          "games": 15,
+          "baseline": {
+            "mse": 0.8583010206365029,
+            "mae": 0.8273961512794947,
+            "mean_prediction": -0.1726038487205053,
+            "mean_absolute_prediction": 0.37837225092313925
+          },
+          "candidate": {
+            "mse": 0.8583010206365029,
+            "mae": 0.8273961512794947,
+            "mean_prediction": -0.1726038487205053,
+            "mean_absolute_prediction": 0.37837225092313925
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        }
+      },
+      "by_game_result": {
+        "1-0": {
+          "positions": 855,
+          "games": 9,
+          "baseline": {
+            "mse": 0.671587554021839,
+            "mae": 0.7349048536260645,
+            "mean_prediction": -0.07533200171330878,
+            "mean_absolute_prediction": 0.3701537648062712
+          },
+          "candidate": {
+            "mse": 0.671587554021839,
+            "mae": 0.7349048536260645,
+            "mean_prediction": -0.07533200171330878,
+            "mean_absolute_prediction": 0.3701537648062712
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        },
+        "0-1": {
+          "positions": 632,
+          "games": 6,
+          "baseline": {
+            "mse": 1.4329596149429709,
+            "mae": 1.123986464258255,
+            "mean_prediction": -0.06709291488216797,
+            "mean_absolute_prediction": 0.37096456614542345
+          },
+          "candidate": {
+            "mse": 1.4329596149429709,
+            "mae": 1.123986464258255,
+            "mean_prediction": -0.06709291488216797,
+            "mean_absolute_prediction": 0.37096456614542345
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        },
+        "1/2-1/2": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        }
+      },
+      "by_game_outcome": {
+        "decisive": {
+          "positions": 1487,
+          "games": 15,
+          "baseline": {
+            "mse": 0.9951834803850906,
+            "mae": 0.9002710795302639,
+            "mean_prediction": -0.07183025129146547,
+            "mean_absolute_prediction": 0.3704983690069062
+          },
+          "candidate": {
+            "mse": 0.9951834803850906,
+            "mae": 0.9002710795302639,
+            "mean_prediction": -0.07183025129146547,
+            "mean_absolute_prediction": 0.3704983690069062
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0,
+          "candidate_minus_baseline_mae": 0.0
+        }
+      },
+      "bootstrap_game_level": {
+        "unit": "whole game, paired between models",
+        "samples": 2000,
+        "seed": 1,
+        "confidence_level": 0.95,
+        "scored_games": 20,
+        "interpretation": "descriptive percentile interval on this fixed benchmark; not a strength confidence interval",
+        "candidate_minus_baseline_mse": [
+          0.0,
+          0.0
+        ],
+        "candidate_minus_baseline_mae": [
+          0.0,
+          0.0
+        ]
+      },
+      "equal_game_mean_differences": {
+        "mse": 0.0,
+        "mae": 0.0
+      },
+      "benchmark_dir": "runs/2026-11-30-hikaru-opening-tail-value-benchmark-01",
+      "benchmark_sha256": {
+        "games": "53456af21a9b99ccf69f1cf4da0114cf0d50a34e69b0dee54e0d4ea68122aec9",
+        "manifest": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591"
+      },
+      "benchmark_generator_checkpoint_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05"
+    }
+  },
+  {
+    "game": 20,
+    "checkpoint": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_20.pt",
+    "checkpoint_sha256": "42781585e8d747f0cbea0c2525d5ee7175e3a8f04c53e5b0b3504bf34bbe14a3",
+    "metrics": {
+      "games": 20,
+      "completed_games": 20,
+      "excluded_unknown_outcome_games": 0,
+      "excluded_unknown_outcome_positions": 0,
+      "termination_counts": {
+        "checkmate": 15,
+        "threefold_repetition": 2,
+        "insufficient_material": 1,
+        "stalemate": 2
+      },
+      "result_counts": {
+        "1-0": 9,
+        "0-1": 6,
+        "1/2-1/2": 5
+      },
+      "value_perspective": "player to move",
+      "aggregation": "sample-weighted over every pre-move position of completed games",
+      "target_interpretation": "Observed outcomes under the frozen baseline stochastic benchmark policy; not perfect-play labels",
+      "all": {
+        "positions": 2636,
+        "games": 20,
+        "baseline": {
+          "mse": 0.6386305710960423,
+          "mae": 0.6603527717969425,
+          "mean_prediction": -0.09711199417576136,
+          "mean_absolute_prediction": 0.36150147416862966
+        },
+        "candidate": {
+          "mse": 0.558556023452731,
+          "mae": 0.598994516606033,
+          "mean_prediction": 0.05546232829448871,
+          "mean_absolute_prediction": 0.12425553796160418
+        },
+        "zero": {
+          "mse": 0.5641122913505311,
+          "mae": 0.5641122913505311,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": -0.08007454764331123,
+        "candidate_minus_baseline_mae": -0.06135825519090954
+      },
+      "by_phase": {
+        "opening": {
+          "positions": 400,
+          "games": 20,
+          "baseline": {
+            "mse": 0.7951570605307904,
+            "mae": 0.754523838745663,
+            "mean_prediction": -0.004312303281622008,
+            "mean_absolute_prediction": 0.4434898158314172
+          },
+          "candidate": {
+            "mse": 0.7224054536943205,
+            "mae": 0.7632953406739398,
+            "mean_prediction": 0.06620498317206511,
+            "mean_absolute_prediction": 0.20849327012809227
+          },
+          "zero": {
+            "mse": 0.75,
+            "mae": 0.75,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.07275160683646986,
+          "candidate_minus_baseline_mae": 0.008771501928276804
+        },
+        "later": {
+          "positions": 2236,
+          "games": 20,
+          "baseline": {
+            "mse": 0.6106294101953718,
+            "mae": 0.6435064270833969,
+            "mean_prediction": -0.11371301222480237,
+            "mean_absolute_prediction": 0.3468345078604387
+          },
+          "candidate": {
+            "mse": 0.5292448552520889,
+            "mae": 0.5696025981681248,
+            "mean_prediction": 0.05354056534680062,
+            "mean_absolute_prediction": 0.10918617621446858
+          },
+          "zero": {
+            "mse": 0.5308586762075134,
+            "mae": 0.5308586762075134,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.0813845549432829,
+          "candidate_minus_baseline_mae": -0.07390382891527214
+        }
+      },
+      "by_target_outcome": {
+        "win": {
+          "positions": 748,
+          "games": 15,
+          "baseline": {
+            "mse": 1.130418958666115,
+            "mae": 0.9722691704090317,
+            "mean_prediction": 0.027730829590968266,
+            "mean_absolute_prediction": 0.3627192263115903
+          },
+          "candidate": {
+            "mse": 0.8553495153693237,
+            "mae": 0.9127030524224128,
+            "mean_prediction": 0.08729694757758724,
+            "mean_absolute_prediction": 0.13962914837265317
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.2750694432967914,
+          "candidate_minus_baseline_mae": -0.05956611798661893
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.01990340085601266,
+            "mae": 0.113572483521765,
+            "mean_prediction": 0.04712593698973611,
+            "mean_absolute_prediction": 0.113572483521765
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.15728750434549962,
+          "candidate_minus_baseline_mae": -0.23628548966817256
+        },
+        "loss": {
+          "positions": 739,
+          "games": 15,
+          "baseline": {
+            "mse": 0.8583010206365029,
+            "mae": 0.8273961512794947,
+            "mean_prediction": -0.1726038487205053,
+            "mean_absolute_prediction": 0.37837225092313925
+          },
+          "candidate": {
+            "mse": 1.095647134968317,
+            "mae": 1.0362014600744658,
+            "mean_prediction": 0.036201460074465744,
+            "mean_absolute_prediction": 0.12530475171520444
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.23734611433181407,
+          "candidate_minus_baseline_mae": 0.20880530879497106
+        }
+      },
+      "by_game_result": {
+        "1-0": {
+          "positions": 855,
+          "games": 9,
+          "baseline": {
+            "mse": 0.671587554021839,
+            "mae": 0.7349048536260645,
+            "mean_prediction": -0.07533200171330878,
+            "mean_absolute_prediction": 0.3701537648062712
+          },
+          "candidate": {
+            "mse": 0.7568531978534258,
+            "mae": 0.8643182295427674,
+            "mean_prediction": 0.060363352548587,
+            "mean_absolute_prediction": 0.13737777655151787
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.08526564383158675,
+          "candidate_minus_baseline_mae": 0.12941337591670288
+        },
+        "0-1": {
+          "positions": 632,
+          "games": 6,
+          "baseline": {
+            "mse": 1.4329596149429709,
+            "mae": 1.123986464258255,
+            "mean_prediction": -0.06709291488216797,
+            "mean_absolute_prediction": 0.37096456614542345
+          },
+          "candidate": {
+            "mse": 1.269580990622091,
+            "mae": 1.1225675252340646,
+            "mean_prediction": 0.06398786290193602,
+            "mean_absolute_prediction": 0.12592534105812164
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.1633786243208799,
+          "candidate_minus_baseline_mae": -0.0014189390241905464
+        },
+        "1/2-1/2": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.01990340085601266,
+            "mae": 0.113572483521765,
+            "mean_prediction": 0.04712593698973611,
+            "mean_absolute_prediction": 0.113572483521765
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.15728750434549962,
+          "candidate_minus_baseline_mae": -0.23628548966817256
+        }
+      },
+      "by_game_outcome": {
+        "decisive": {
+          "positions": 1487,
+          "games": 15,
+          "baseline": {
+            "mse": 0.9951834803850906,
+            "mae": 0.9002710795302639,
+            "mean_prediction": -0.07183025129146547,
+            "mean_absolute_prediction": 0.3704983690069062
+          },
+          "candidate": {
+            "mse": 0.9747711299514731,
+            "mae": 0.9740785219952891,
+            "mean_prediction": 0.06190383038538362,
+            "mean_absolute_prediction": 0.1325102989241968
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.020412350433617554,
+          "candidate_minus_baseline_mae": 0.07380744246502524
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.01990340085601266,
+            "mae": 0.113572483521765,
+            "mean_prediction": 0.04712593698973611,
+            "mean_absolute_prediction": 0.113572483521765
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.15728750434549962,
+          "candidate_minus_baseline_mae": -0.23628548966817256
+        }
+      },
+      "bootstrap_game_level": {
+        "unit": "whole game, paired between models",
+        "samples": 2000,
+        "seed": 1,
+        "confidence_level": 0.95,
+        "scored_games": 20,
+        "interpretation": "descriptive percentile interval on this fixed benchmark; not a strength confidence interval",
+        "candidate_minus_baseline_mse": [
+          -0.23693137908020426,
+          0.07484609186746974
+        ],
+        "candidate_minus_baseline_mae": [
+          -0.15806901269043164,
+          0.06516281815632315
+        ]
+      },
+      "equal_game_mean_differences": {
+        "mse": -0.0852997021305142,
+        "mae": -0.020120781746269235
+      },
+      "benchmark_dir": "runs/2026-11-30-hikaru-opening-tail-value-benchmark-01",
+      "benchmark_sha256": {
+        "games": "53456af21a9b99ccf69f1cf4da0114cf0d50a34e69b0dee54e0d4ea68122aec9",
+        "manifest": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591"
+      },
+      "benchmark_generator_checkpoint_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05"
+    }
+  },
+  {
+    "game": 40,
+    "checkpoint": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_40.pt",
+    "checkpoint_sha256": "6505655b163c8c603712d99de496f96038d094f33f371dd0b888d0ae3d3301dc",
+    "metrics": {
+      "games": 20,
+      "completed_games": 20,
+      "excluded_unknown_outcome_games": 0,
+      "excluded_unknown_outcome_positions": 0,
+      "termination_counts": {
+        "checkmate": 15,
+        "threefold_repetition": 2,
+        "insufficient_material": 1,
+        "stalemate": 2
+      },
+      "result_counts": {
+        "1-0": 9,
+        "0-1": 6,
+        "1/2-1/2": 5
+      },
+      "value_perspective": "player to move",
+      "aggregation": "sample-weighted over every pre-move position of completed games",
+      "target_interpretation": "Observed outcomes under the frozen baseline stochastic benchmark policy; not perfect-play labels",
+      "all": {
+        "positions": 2636,
+        "games": 20,
+        "baseline": {
+          "mse": 0.6386305710960423,
+          "mae": 0.6603527717969425,
+          "mean_prediction": -0.09711199417576136,
+          "mean_absolute_prediction": 0.36150147416862966
+        },
+        "candidate": {
+          "mse": 0.5534120479952506,
+          "mae": 0.6030754117010931,
+          "mean_prediction": 0.026287882865389526,
+          "mean_absolute_prediction": 0.1441495983813977
+        },
+        "zero": {
+          "mse": 0.5641122913505311,
+          "mae": 0.5641122913505311,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": -0.0852185231007917,
+        "candidate_minus_baseline_mae": -0.05727736009584938
+      },
+      "by_phase": {
+        "opening": {
+          "positions": 400,
+          "games": 20,
+          "baseline": {
+            "mse": 0.7951570605307904,
+            "mae": 0.754523838745663,
+            "mean_prediction": -0.004312303281622008,
+            "mean_absolute_prediction": 0.4434898158314172
+          },
+          "candidate": {
+            "mse": 0.725179510360918,
+            "mae": 0.765083583397136,
+            "mean_prediction": 0.02796375596844882,
+            "mean_absolute_prediction": 0.16092449014824525
+          },
+          "zero": {
+            "mse": 0.75,
+            "mae": 0.75,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.0699775501698724,
+          "candidate_minus_baseline_mae": 0.010559744651473024
+        },
+        "later": {
+          "positions": 2236,
+          "games": 20,
+          "baseline": {
+            "mse": 0.6106294101953718,
+            "mae": 0.6435064270833969,
+            "mean_prediction": -0.11371301222480237,
+            "mean_absolute_prediction": 0.3468345078604387
+          },
+          "candidate": {
+            "mse": 0.52268441608726,
+            "mae": 0.5740936278556471,
+            "mean_prediction": 0.025988084456971046,
+            "mean_absolute_prediction": 0.1411487232889384
+          },
+          "zero": {
+            "mse": 0.5308586762075134,
+            "mae": 0.5308586762075134,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.08794499410811174,
+          "candidate_minus_baseline_mae": -0.06941279922774979
+        }
+      },
+      "by_target_outcome": {
+        "win": {
+          "positions": 748,
+          "games": 15,
+          "baseline": {
+            "mse": 1.130418958666115,
+            "mae": 0.9722691704090317,
+            "mean_prediction": 0.027730829590968266,
+            "mean_absolute_prediction": 0.3627192263115903
+          },
+          "candidate": {
+            "mse": 0.9123559172420729,
+            "mae": 0.940496001378946,
+            "mean_prediction": 0.05950399862105409,
+            "mean_absolute_prediction": 0.15151559927098154
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.2180630414240422,
+          "candidate_minus_baseline_mae": -0.03177316903008576
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.02642911726426753,
+            "mae": 0.13529027296693022,
+            "mean_prediction": 0.028736828277625137,
+            "mean_absolute_prediction": 0.13529027296693022
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.15076178793724476,
+          "candidate_minus_baseline_mae": -0.21456770022300733
+        },
+        "loss": {
+          "positions": 739,
+          "games": 15,
+          "baseline": {
+            "mse": 0.8583010206365029,
+            "mae": 0.8273961512794947,
+            "mean_prediction": -0.1726038487205053,
+            "mean_absolute_prediction": 0.37837225092313925
+          },
+          "candidate": {
+            "mse": 1.0094517952391973,
+            "mae": 0.9888596110603884,
+            "mean_prediction": -0.011140388939611574,
+            "mean_absolute_prediction": 0.15046840248940102
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.15115077460269433,
+          "candidate_minus_baseline_mae": 0.16146345978089371
+        }
+      },
+      "by_game_result": {
+        "1-0": {
+          "positions": 855,
+          "games": 9,
+          "baseline": {
+            "mse": 0.671587554021839,
+            "mae": 0.7349048536260645,
+            "mean_prediction": -0.07533200171330878,
+            "mean_absolute_prediction": 0.3701537648062712
+          },
+          "candidate": {
+            "mse": 0.7163502735566013,
+            "mae": 0.8406035291541597,
+            "mean_prediction": 0.021863527627449416,
+            "mean_absolute_prediction": 0.1614515322637717
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.044762719534762296,
+          "candidate_minus_baseline_mae": 0.1056986755280952
+        },
+        "0-1": {
+          "positions": 632,
+          "games": 6,
+          "baseline": {
+            "mse": 1.4329596149429709,
+            "mae": 1.123986464258255,
+            "mean_prediction": -0.06709291488216797,
+            "mean_absolute_prediction": 0.37096456614542345
+          },
+          "candidate": {
+            "mse": 1.29105635899991,
+            "mae": 1.132187095218785,
+            "mean_prediction": 0.02782108769099091,
+            "mean_absolute_prediction": 0.1368493000139822
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.14190325594306086,
+          "candidate_minus_baseline_mae": 0.008200630960529809
+        },
+        "1/2-1/2": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.02642911726426753,
+            "mae": 0.13529027296693022,
+            "mean_prediction": 0.028736828277625137,
+            "mean_absolute_prediction": 0.13529027296693022
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.15076178793724476,
+          "candidate_minus_baseline_mae": -0.21456770022300733
+        }
+      },
+      "by_game_outcome": {
+        "decisive": {
+          "positions": 1487,
+          "games": 15,
+          "baseline": {
+            "mse": 0.9951834803850906,
+            "mae": 0.9002710795302639,
+            "mean_prediction": -0.07183025129146547,
+            "mean_absolute_prediction": 0.3704983690069062
+          },
+          "candidate": {
+            "mse": 0.9606100220436027,
+            "mae": 0.9645314469435633,
+            "mean_prediction": 0.024395590815181913,
+            "mean_absolute_prediction": 0.15099516993568363
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.03457345834148795,
+          "candidate_minus_baseline_mae": 0.06426036741329944
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.02642911726426753,
+            "mae": 0.13529027296693022,
+            "mean_prediction": 0.028736828277625137,
+            "mean_absolute_prediction": 0.13529027296693022
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.15076178793724476,
+          "candidate_minus_baseline_mae": -0.21456770022300733
+        }
+      },
+      "bootstrap_game_level": {
+        "unit": "whole game, paired between models",
+        "samples": 2000,
+        "seed": 1,
+        "confidence_level": 0.95,
+        "scored_games": 20,
+        "interpretation": "descriptive percentile interval on this fixed benchmark; not a strength confidence interval",
+        "candidate_minus_baseline_mse": [
+          -0.23108415896928097,
+          0.06411305104502513
+        ],
+        "candidate_minus_baseline_mae": [
+          -0.1462056788790205,
+          0.0627083891199135
+        ]
+      },
+      "equal_game_mean_differences": {
+        "mse": -0.08835964819487808,
+        "mae": -0.01756807418749199
+      },
+      "benchmark_dir": "runs/2026-11-30-hikaru-opening-tail-value-benchmark-01",
+      "benchmark_sha256": {
+        "games": "53456af21a9b99ccf69f1cf4da0114cf0d50a34e69b0dee54e0d4ea68122aec9",
+        "manifest": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591"
+      },
+      "benchmark_generator_checkpoint_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05"
+    }
+  },
+  {
+    "game": 60,
+    "checkpoint": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_60.pt",
+    "checkpoint_sha256": "8e88bca797f3b1ab444dd2281d01bb8bf6881e058052fd2a3beb83eb02933414",
+    "metrics": {
+      "games": 20,
+      "completed_games": 20,
+      "excluded_unknown_outcome_games": 0,
+      "excluded_unknown_outcome_positions": 0,
+      "termination_counts": {
+        "checkmate": 15,
+        "threefold_repetition": 2,
+        "insufficient_material": 1,
+        "stalemate": 2
+      },
+      "result_counts": {
+        "1-0": 9,
+        "0-1": 6,
+        "1/2-1/2": 5
+      },
+      "value_perspective": "player to move",
+      "aggregation": "sample-weighted over every pre-move position of completed games",
+      "target_interpretation": "Observed outcomes under the frozen baseline stochastic benchmark policy; not perfect-play labels",
+      "all": {
+        "positions": 2636,
+        "games": 20,
+        "baseline": {
+          "mse": 0.6386305710960423,
+          "mae": 0.6603527717969425,
+          "mean_prediction": -0.09711199417576136,
+          "mean_absolute_prediction": 0.36150147416862966
+        },
+        "candidate": {
+          "mse": 0.5740152050133007,
+          "mae": 0.6149043446158611,
+          "mean_prediction": 0.03579643179947999,
+          "mean_absolute_prediction": 0.1597642429811687
+        },
+        "zero": {
+          "mse": 0.5641122913505311,
+          "mae": 0.5641122913505311,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": -0.06461536608274154,
+        "candidate_minus_baseline_mae": -0.04544842718108144
+      },
+      "by_phase": {
+        "opening": {
+          "positions": 400,
+          "games": 20,
+          "baseline": {
+            "mse": 0.7951570605307904,
+            "mae": 0.754523838745663,
+            "mean_prediction": -0.004312303281622008,
+            "mean_absolute_prediction": 0.4434898158314172
+          },
+          "candidate": {
+            "mse": 0.8239032007288618,
+            "mae": 0.7997684099429171,
+            "mean_prediction": 0.1155147963683703,
+            "mean_absolute_prediction": 0.18655492654448608
+          },
+          "zero": {
+            "mse": 0.75,
+            "mae": 0.75,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.028746140198071424,
+          "candidate_minus_baseline_mae": 0.04524457119725411
+        },
+        "later": {
+          "positions": 2236,
+          "games": 20,
+          "baseline": {
+            "mse": 0.6106294101953718,
+            "mae": 0.6435064270833969,
+            "mean_prediction": -0.11371301222480237,
+            "mean_absolute_prediction": 0.3468345078604387
+          },
+          "candidate": {
+            "mse": 0.5293125224165992,
+            "mae": 0.58183384992408,
+            "mean_prediction": 0.02153554368339944,
+            "mean_absolute_prediction": 0.1549716341147434
+          },
+          "zero": {
+            "mse": 0.5308586762075134,
+            "mae": 0.5308586762075134,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.08131688777877255,
+          "candidate_minus_baseline_mae": -0.061672577159316844
+        }
+      },
+      "by_target_outcome": {
+        "win": {
+          "positions": 748,
+          "games": 15,
+          "baseline": {
+            "mse": 1.130418958666115,
+            "mae": 0.9722691704090317,
+            "mean_prediction": 0.027730829590968266,
+            "mean_absolute_prediction": 0.3627192263115903
+          },
+          "candidate": {
+            "mse": 0.9065632327209233,
+            "mae": 0.9339215257397279,
+            "mean_prediction": 0.06607847426027212,
+            "mean_absolute_prediction": 0.15389055010504998
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.22385572594519176,
+          "candidate_minus_baseline_mae": -0.03834764466930385
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.03406519145627489,
+            "mae": 0.15036715713811485,
+            "mean_prediction": 0.029930381091685238,
+            "mean_absolute_prediction": 0.15036715713811485
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.14312571374523742,
+          "candidate_minus_baseline_mae": -0.1994908160518227
+        },
+        "loss": {
+          "positions": 739,
+          "games": 15,
+          "baseline": {
+            "mse": 0.8583010206365029,
+            "mae": 0.8273961512794947,
+            "mean_prediction": -0.1726038487205053,
+            "mean_absolute_prediction": 0.37837225092313925
+          },
+          "candidate": {
+            "mse": 1.0769335282226662,
+            "mae": 1.0142661537244917,
+            "mean_prediction": 0.014266153724491722,
+            "mean_absolute_prediction": 0.18032009400282728
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.21863250758616326,
+          "candidate_minus_baseline_mae": 0.18687000244499696
+        }
+      },
+      "by_game_result": {
+        "1-0": {
+          "positions": 855,
+          "games": 9,
+          "baseline": {
+            "mse": 0.671587554021839,
+            "mae": 0.7349048536260645,
+            "mean_prediction": -0.07533200171330878,
+            "mean_absolute_prediction": 0.3701537648062712
+          },
+          "candidate": {
+            "mse": 0.8836635390949472,
+            "mae": 0.9168570170045575,
+            "mean_prediction": 0.03386274953141308,
+            "mean_absolute_prediction": 0.18333821207998396
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.2120759850731082,
+          "candidate_minus_baseline_mae": 0.18195216337849296
+        },
+        "0-1": {
+          "positions": 632,
+          "games": 6,
+          "baseline": {
+            "mse": 1.4329596149429709,
+            "mae": 1.123986464258255,
+            "mean_prediction": -0.06709291488216797,
+            "mean_absolute_prediction": 0.37096456614542345
+          },
+          "candidate": {
+            "mse": 1.1367576732683875,
+            "mae": 1.050954492589904,
+            "mean_prediction": 0.04907711313247586,
+            "mean_absolute_prediction": 0.14495650256057033
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.29620194167458336,
+          "candidate_minus_baseline_mae": -0.07303197166835118
+        },
+        "1/2-1/2": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.03406519145627489,
+            "mae": 0.15036715713811485,
+            "mean_prediction": 0.029930381091685238,
+            "mean_absolute_prediction": 0.15036715713811485
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.14312571374523742,
+          "candidate_minus_baseline_mae": -0.1994908160518227
+        }
+      },
+      "by_game_outcome": {
+        "decisive": {
+          "positions": 1487,
+          "games": 15,
+          "baseline": {
+            "mse": 0.9951834803850906,
+            "mae": 0.9002710795302639,
+            "mean_prediction": -0.07183025129146547,
+            "mean_absolute_prediction": 0.3704983690069062
+          },
+          "candidate": {
+            "mse": 0.9912328012318768,
+            "mae": 0.9738506986252292,
+            "mean_prediction": 0.04032910985143438,
+            "mean_absolute_prediction": 0.16702534024658153
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.0039506791532137875,
+          "candidate_minus_baseline_mae": 0.07357961909496535
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.03406519145627489,
+            "mae": 0.15036715713811485,
+            "mean_prediction": 0.029930381091685238,
+            "mean_absolute_prediction": 0.15036715713811485
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.14312571374523742,
+          "candidate_minus_baseline_mae": -0.1994908160518227
+        }
+      },
+      "bootstrap_game_level": {
+        "unit": "whole game, paired between models",
+        "samples": 2000,
+        "seed": 1,
+        "confidence_level": 0.95,
+        "scored_games": 20,
+        "interpretation": "descriptive percentile interval on this fixed benchmark; not a strength confidence interval",
+        "candidate_minus_baseline_mse": [
+          -0.2578999915369337,
+          0.12559353709317922
+        ],
+        "candidate_minus_baseline_mae": [
+          -0.1546126424747102,
+          0.0831435229190608
+        ]
+      },
+      "equal_game_mean_differences": {
+        "mse": -0.0556233383648672,
+        "mae": -0.0043799109067383405
+      },
+      "benchmark_dir": "runs/2026-11-30-hikaru-opening-tail-value-benchmark-01",
+      "benchmark_sha256": {
+        "games": "53456af21a9b99ccf69f1cf4da0114cf0d50a34e69b0dee54e0d4ea68122aec9",
+        "manifest": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591"
+      },
+      "benchmark_generator_checkpoint_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05"
+    }
+  },
+  {
+    "game": 80,
+    "checkpoint": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_80.pt",
+    "checkpoint_sha256": "1e6937794b2a97c17621fd1b4520c7ad667432f427c29a3ea42722cc2287987c",
+    "metrics": {
+      "games": 20,
+      "completed_games": 20,
+      "excluded_unknown_outcome_games": 0,
+      "excluded_unknown_outcome_positions": 0,
+      "termination_counts": {
+        "checkmate": 15,
+        "threefold_repetition": 2,
+        "insufficient_material": 1,
+        "stalemate": 2
+      },
+      "result_counts": {
+        "1-0": 9,
+        "0-1": 6,
+        "1/2-1/2": 5
+      },
+      "value_perspective": "player to move",
+      "aggregation": "sample-weighted over every pre-move position of completed games",
+      "target_interpretation": "Observed outcomes under the frozen baseline stochastic benchmark policy; not perfect-play labels",
+      "all": {
+        "positions": 2636,
+        "games": 20,
+        "baseline": {
+          "mse": 0.6386305710960423,
+          "mae": 0.6603527717969425,
+          "mean_prediction": -0.09711199417576136,
+          "mean_absolute_prediction": 0.36150147416862966
+        },
+        "candidate": {
+          "mse": 0.565717146352626,
+          "mae": 0.6109455831924724,
+          "mean_prediction": 0.03152469488155856,
+          "mean_absolute_prediction": 0.18715156268026392
+        },
+        "zero": {
+          "mse": 0.5641122913505311,
+          "mae": 0.5641122913505311,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": -0.07291342474341622,
+        "candidate_minus_baseline_mae": -0.04940718860447013
+      },
+      "by_phase": {
+        "opening": {
+          "positions": 400,
+          "games": 20,
+          "baseline": {
+            "mse": 0.7951570605307904,
+            "mae": 0.754523838745663,
+            "mean_prediction": -0.004312303281622008,
+            "mean_absolute_prediction": 0.4434898158314172
+          },
+          "candidate": {
+            "mse": 0.8449835891351534,
+            "mae": 0.8079575187969021,
+            "mean_prediction": 0.07236649861675687,
+            "mean_absolute_prediction": 0.2298139478440862
+          },
+          "zero": {
+            "mse": 0.75,
+            "mae": 0.75,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.049826528604362985,
+          "candidate_minus_baseline_mae": 0.05343368005123916
+        },
+        "later": {
+          "positions": 2236,
+          "games": 20,
+          "baseline": {
+            "mse": 0.6106294101953718,
+            "mae": 0.6435064270833969,
+            "mean_prediction": -0.11371301222480237,
+            "mean_absolute_prediction": 0.3468345078604387
+          },
+          "candidate": {
+            "mse": 0.5157589276079878,
+            "mae": 0.5757019453383704,
+            "mean_prediction": 0.024218468810861187,
+            "mean_absolute_prediction": 0.17951965120194152
+          },
+          "zero": {
+            "mse": 0.5308586762075134,
+            "mae": 0.5308586762075134,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.09487048258738395,
+          "candidate_minus_baseline_mae": -0.06780448174502651
+        }
+      },
+      "by_target_outcome": {
+        "win": {
+          "positions": 748,
+          "games": 15,
+          "baseline": {
+            "mse": 1.130418958666115,
+            "mae": 0.9722691704090317,
+            "mean_prediction": 0.027730829590968266,
+            "mean_absolute_prediction": 0.3627192263115903
+          },
+          "candidate": {
+            "mse": 0.8806627908563271,
+            "mae": 0.9121456454789084,
+            "mean_prediction": 0.08785435452109158,
+            "mean_absolute_prediction": 0.19697913300930173
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.24975616780978793,
+          "candidate_minus_baseline_mae": -0.060123524930123295
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.05091271096305897,
+            "mae": 0.17034229911437557,
+            "mean_prediction": 0.020835270436288744,
+            "mean_absolute_prediction": 0.17034229911437557
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.12627819423845332,
+          "candidate_minus_baseline_mae": -0.179515674075562
+        },
+        "loss": {
+          "positions": 739,
+          "games": 15,
+          "baseline": {
+            "mse": 0.8583010206365029,
+            "mae": 0.8273961512794947,
+            "mean_prediction": -0.1726038487205053,
+            "mean_absolute_prediction": 0.37837225092313925
+          },
+          "candidate": {
+            "mse": 1.0473557852888158,
+            "mae": 0.9911289753649745,
+            "mean_prediction": -0.008871024635025579,
+            "mean_absolute_prediction": 0.20333941278998716
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.18905476465231286,
+          "candidate_minus_baseline_mae": 0.16373282408547973
+        }
+      },
+      "by_game_result": {
+        "1-0": {
+          "positions": 855,
+          "games": 9,
+          "baseline": {
+            "mse": 0.671587554021839,
+            "mae": 0.7349048536260645,
+            "mean_prediction": -0.07533200171330878,
+            "mean_absolute_prediction": 0.3701537648062712
+          },
+          "candidate": {
+            "mse": 0.9770034911298779,
+            "mae": 0.955578575509584,
+            "mean_prediction": 0.02267901587752048,
+            "mean_absolute_prediction": 0.2042728856053443
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.30541593710803894,
+          "candidate_minus_baseline_mae": 0.22067372188351952
+        },
+        "0-1": {
+          "positions": 632,
+          "games": 6,
+          "baseline": {
+            "mse": 1.4329596149429709,
+            "mae": 1.123986464258255,
+            "mean_prediction": -0.06709291488216797,
+            "mean_absolute_prediction": 0.37096456614542345
+          },
+          "candidate": {
+            "mse": 0.9452432088179142,
+            "mae": 0.9457429961269703,
+            "mean_prediction": 0.06292533449558954,
+            "mean_absolute_prediction": 0.19454889295915956
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.4877164061250566,
+          "candidate_minus_baseline_mae": -0.17824346813128478
+        },
+        "1/2-1/2": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.05091271096305897,
+            "mae": 0.17034229911437557,
+            "mean_prediction": 0.020835270436288744,
+            "mean_absolute_prediction": 0.17034229911437557
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.12627819423845332,
+          "candidate_minus_baseline_mae": -0.179515674075562
+        }
+      },
+      "by_game_outcome": {
+        "decisive": {
+          "positions": 1487,
+          "games": 15,
+          "baseline": {
+            "mse": 0.9951834803850906,
+            "mae": 0.9002710795302639,
+            "mean_prediction": -0.07183025129146547,
+            "mean_absolute_prediction": 0.3704983690069062
+          },
+          "candidate": {
+            "mse": 0.9635048371815518,
+            "mae": 0.9513982889125351,
+            "mean_prediction": 0.03978437792635683,
+            "mean_absolute_prediction": 0.20014002524731556
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.03167864320353886,
+          "candidate_minus_baseline_mae": 0.05112720938227122
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.05091271096305897,
+            "mae": 0.17034229911437557,
+            "mean_prediction": 0.020835270436288744,
+            "mean_absolute_prediction": 0.17034229911437557
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.12627819423845332,
+          "candidate_minus_baseline_mae": -0.179515674075562
+        }
+      },
+      "bootstrap_game_level": {
+        "unit": "whole game, paired between models",
+        "samples": 2000,
+        "seed": 1,
+        "confidence_level": 0.95,
+        "scored_games": 20,
+        "interpretation": "descriptive percentile interval on this fixed benchmark; not a strength confidence interval",
+        "candidate_minus_baseline_mse": [
+          -0.2596952808845388,
+          0.09000909934693732
+        ],
+        "candidate_minus_baseline_mae": [
+          -0.14627460536929446,
+          0.06383905957493173
+        ]
+      },
+      "equal_game_mean_differences": {
+        "mse": -0.04928959973659687,
+        "mae": -0.0014380740447130253
+      },
+      "benchmark_dir": "runs/2026-11-30-hikaru-opening-tail-value-benchmark-01",
+      "benchmark_sha256": {
+        "games": "53456af21a9b99ccf69f1cf4da0114cf0d50a34e69b0dee54e0d4ea68122aec9",
+        "manifest": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591"
+      },
+      "benchmark_generator_checkpoint_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05"
+    }
+  },
+  {
+    "game": 100,
+    "checkpoint": "runs/2026-11-30-hikaru-opening-tail-selfplay-01/checkpoints/policy_value_net_100.pt",
+    "checkpoint_sha256": "ae1f6520112833ea3c3626c457a8e522024ed45dfb370f9f45a29faa9d158e1b",
+    "metrics": {
+      "games": 20,
+      "completed_games": 20,
+      "excluded_unknown_outcome_games": 0,
+      "excluded_unknown_outcome_positions": 0,
+      "termination_counts": {
+        "checkmate": 15,
+        "threefold_repetition": 2,
+        "insufficient_material": 1,
+        "stalemate": 2
+      },
+      "result_counts": {
+        "1-0": 9,
+        "0-1": 6,
+        "1/2-1/2": 5
+      },
+      "value_perspective": "player to move",
+      "aggregation": "sample-weighted over every pre-move position of completed games",
+      "target_interpretation": "Observed outcomes under the frozen baseline stochastic benchmark policy; not perfect-play labels",
+      "all": {
+        "positions": 2636,
+        "games": 20,
+        "baseline": {
+          "mse": 0.6386305710960423,
+          "mae": 0.6603527717969425,
+          "mean_prediction": -0.09711199417576136,
+          "mean_absolute_prediction": 0.36150147416862966
+        },
+        "candidate": {
+          "mse": 0.6063581129041522,
+          "mae": 0.6372973535157604,
+          "mean_prediction": 0.06712893999740976,
+          "mean_absolute_prediction": 0.2453600221181222
+        },
+        "zero": {
+          "mse": 0.5641122913505311,
+          "mae": 0.5641122913505311,
+          "mean_prediction": 0.0,
+          "mean_absolute_prediction": 0.0
+        },
+        "candidate_minus_baseline_mse": -0.03227245819189006,
+        "candidate_minus_baseline_mae": -0.023055418281182072
+      },
+      "by_phase": {
+        "opening": {
+          "positions": 400,
+          "games": 20,
+          "baseline": {
+            "mse": 0.7951570605307904,
+            "mae": 0.754523838745663,
+            "mean_prediction": -0.004312303281622008,
+            "mean_absolute_prediction": 0.4434898158314172
+          },
+          "candidate": {
+            "mse": 0.8711298192810011,
+            "mae": 0.8176722652179887,
+            "mean_prediction": 0.029507967299432492,
+            "mean_absolute_prediction": 0.27731088642904067
+          },
+          "zero": {
+            "mse": 0.75,
+            "mae": 0.75,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.0759727587502107,
+          "candidate_minus_baseline_mae": 0.06314842647232577
+        },
+        "later": {
+          "positions": 2236,
+          "games": 20,
+          "baseline": {
+            "mse": 0.6106294101953718,
+            "mae": 0.6435064270833969,
+            "mean_prediction": -0.11371301222480237,
+            "mean_absolute_prediction": 0.3468345078604387
+          },
+          "candidate": {
+            "mse": 0.5589928702607088,
+            "mae": 0.6050299274509611,
+            "mean_prediction": 0.07385898878058995,
+            "mean_absolute_prediction": 0.2396443039945232
+          },
+          "zero": {
+            "mse": 0.5308586762075134,
+            "mae": 0.5308586762075134,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.051636539934662995,
+          "candidate_minus_baseline_mae": -0.03847649963243582
+        }
+      },
+      "by_target_outcome": {
+        "win": {
+          "positions": 748,
+          "games": 15,
+          "baseline": {
+            "mse": 1.130418958666115,
+            "mae": 0.9722691704090317,
+            "mean_prediction": 0.027730829590968266,
+            "mean_absolute_prediction": 0.3627192263115903
+          },
+          "candidate": {
+            "mse": 0.8671461597710749,
+            "mae": 0.8817260910536351,
+            "mean_prediction": 0.11827390894636494,
+            "mean_absolute_prediction": 0.277098092773072
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.2632727988950402,
+          "candidate_minus_baseline_mae": -0.09054307935539663
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.07610879357308499,
+            "mae": 0.22088695176020126,
+            "mean_prediction": 0.05300034965564569,
+            "mean_absolute_prediction": 0.22088695176020126
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.1010821116284273,
+          "candidate_minus_baseline_mae": -0.1289710214297363
+        },
+        "loss": {
+          "positions": 739,
+          "games": 15,
+          "baseline": {
+            "mse": 0.8583010206365029,
+            "mae": 0.8273961512794947,
+            "mean_prediction": -0.1726038487205053,
+            "mean_absolute_prediction": 0.37837225092313925
+          },
+          "candidate": {
+            "mse": 1.1668276783370861,
+            "mae": 1.0373282817144172,
+            "mean_prediction": 0.03732828171441712,
+            "mean_absolute_prediction": 0.2512862480874709
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.3085266577005832,
+          "candidate_minus_baseline_mae": 0.20993213043492243
+        }
+      },
+      "by_game_result": {
+        "1-0": {
+          "positions": 855,
+          "games": 9,
+          "baseline": {
+            "mse": 0.671587554021839,
+            "mae": 0.7349048536260645,
+            "mean_prediction": -0.07533200171330878,
+            "mean_absolute_prediction": 0.3701537648062712
+          },
+          "candidate": {
+            "mse": 1.1070305793522535,
+            "mae": 1.0042449326694218,
+            "mean_prediction": 0.05935568852031505,
+            "mean_absolute_prediction": 0.26788661511497824
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.43544302533041446,
+          "candidate_minus_baseline_mae": 0.2693400790433573
+        },
+        "0-1": {
+          "positions": 632,
+          "games": 6,
+          "baseline": {
+            "mse": 1.4329596149429709,
+            "mae": 1.123986464258255,
+            "mean_prediction": -0.06709291488216797,
+            "mean_absolute_prediction": 0.37096456614542345
+          },
+          "candidate": {
+            "mse": 0.8930377159077438,
+            "mae": 0.8979229412384772,
+            "mean_prediction": 0.10333128226893332,
+            "mean_absolute_prediction": 0.25937793482214
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.539921899035227,
+          "candidate_minus_baseline_mae": -0.22606352301977795
+        },
+        "1/2-1/2": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.07610879357308499,
+            "mae": 0.22088695176020126,
+            "mean_prediction": 0.05300034965564569,
+            "mean_absolute_prediction": 0.22088695176020126
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.1010821116284273,
+          "candidate_minus_baseline_mae": -0.1289710214297363
+        }
+      },
+      "by_game_outcome": {
+        "decisive": {
+          "positions": 1487,
+          "games": 15,
+          "baseline": {
+            "mse": 0.9951834803850906,
+            "mae": 0.9002710795302639,
+            "mean_prediction": -0.07183025129146547,
+            "mean_absolute_prediction": 0.3704983690069062
+          },
+          "candidate": {
+            "mse": 1.016080014660303,
+            "mae": 0.9590562987861959,
+            "mean_prediction": 0.07804605519760272,
+            "mean_absolute_prediction": 0.2642702829394074
+          },
+          "zero": {
+            "mse": 1.0,
+            "mae": 1.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": 0.02089653427521243,
+          "candidate_minus_baseline_mae": 0.05878521925593205
+        },
+        "draw": {
+          "positions": 1149,
+          "games": 5,
+          "baseline": {
+            "mse": 0.1771909052015123,
+            "mae": 0.34985797318993755,
+            "mean_prediction": -0.12983083809999804,
+            "mean_absolute_prediction": 0.34985797318993755
+          },
+          "candidate": {
+            "mse": 0.07610879357308499,
+            "mae": 0.22088695176020126,
+            "mean_prediction": 0.05300034965564569,
+            "mean_absolute_prediction": 0.22088695176020126
+          },
+          "zero": {
+            "mse": 0.0,
+            "mae": 0.0,
+            "mean_prediction": 0.0,
+            "mean_absolute_prediction": 0.0
+          },
+          "candidate_minus_baseline_mse": -0.1010821116284273,
+          "candidate_minus_baseline_mae": -0.1289710214297363
+        }
+      },
+      "bootstrap_game_level": {
+        "unit": "whole game, paired between models",
+        "samples": 2000,
+        "seed": 1,
+        "confidence_level": 0.95,
+        "scored_games": 20,
+        "interpretation": "descriptive percentile interval on this fixed benchmark; not a strength confidence interval",
+        "candidate_minus_baseline_mse": [
+          -0.22918288224550748,
+          0.14625174818244033
+        ],
+        "candidate_minus_baseline_mae": [
+          -0.1256581852324662,
+          0.09302051880538312
+        ]
+      },
+      "equal_game_mean_differences": {
+        "mse": 0.005594378815788147,
+        "mae": 0.020753318297491444
+      },
+      "benchmark_dir": "runs/2026-11-30-hikaru-opening-tail-value-benchmark-01",
+      "benchmark_sha256": {
+        "games": "53456af21a9b99ccf69f1cf4da0114cf0d50a34e69b0dee54e0d4ea68122aec9",
+        "manifest": "885394e8e02e73100ce3dcf593f58bb174387430fab0957a7bb3698c84152591"
+      },
+      "benchmark_generator_checkpoint_sha256": "4c663ca1bb18d10c6ab99a0c282945b8f524e57d6af42e341b3d777854fbea05"
+    }
+  }
+]
